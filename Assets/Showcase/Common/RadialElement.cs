@@ -6,7 +6,7 @@ namespace Yaui.Showcase
     /// A sector of the element's box (rounded by its corner radii) in one color, drawn in the batch by the uber
     /// shader: cooldown sweeps, gauges and radar beams.
     /// </summary>
-    public sealed class RadialElement : YauiElement
+    public sealed class RadialElement : YauiContent
     {
         private static readonly YauiPrimitive[] Buffer = new YauiPrimitive[1];
 
@@ -55,9 +55,9 @@ namespace Yaui.Showcase
         {
             if (!IsRegistered) return;
 
-            var size = LayoutRect.size;
+            var size = Element.LayoutRect.size;
             var primitive = YauiPrimitive.Rectangle(new Rect(0f, 0f, size.x, size.y), _color)
-                .WithCornerRadius(Box.cornerRadius)
+                .WithCornerRadius(Element.Box.cornerRadius)
                 .WithRadialFill(new Vector2(0.5f, 0.5f), _start * Mathf.Deg2Rad, _sweep * Mathf.Deg2Rad);
             if (ContentCount == 1)
             {

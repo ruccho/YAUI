@@ -20,7 +20,7 @@ Check that the scene has an EventSystem (**GameObject > UI > Event System**).
 
 ## 2. Add elements
 
-Each GameObject under the panel that has a `YauiElement` (or a derived component such as `YauiText`) is a box in the UI. **Flexbox** lays out children inside their parent, and they are drawn on top of the parent in sibling order.
+Each GameObject under the panel that has a `YauiElement` is a box in the UI. A text or an image is a component next to the element (`YauiText`, `YauiImage`), and adding one also adds the element. **Flexbox** lays out children inside their parent, and they are drawn on top of the parent in sibling order.
 
 :::note
 YAUI ignores the Transform of the GameObjects under a panel. Only the hierarchy matters: the layout decides positions and sizes. To move, rotate or scale an element, use its [render transform](../manual/elements.mdx#render-transform).
@@ -31,9 +31,9 @@ Build this hierarchy:
 ```
 Panel            YauiPanel, YauiElement, YauiRaycaster
 └─ Card          YauiElement
-   ├─ Title      YauiText
+   ├─ Title      YauiElement, YauiText
    └─ Button     YauiElement, YauiButton
-      └─ Label   YauiText
+      └─ Label   YauiElement, YauiText
 ```
 
 Then set these properties in the Inspector:

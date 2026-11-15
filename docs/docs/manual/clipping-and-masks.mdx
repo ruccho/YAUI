@@ -28,8 +28,8 @@ Set `YauiElement.ClipChildren` to clip the descendants to the element's box, lik
 
 Add `YauiMask` to an element to mask its descendants with the stencil buffer:
 
-- On a `YauiElement`, the shape is the box with its corner radii.
-- On a `YauiImage` with a sprite, the shape is the sprite's alpha.
+- On an element, the shape is the box with its corner radii.
+- On an element with a `YauiImage` that has a sprite, the shape is the sprite's alpha.
 
 Masks nest to any depth. `ShowMaskGraphic` decides whether the element itself (its box, image or text) is drawn, or only used as the mask.
 

@@ -42,7 +42,7 @@ For buttons, toggles, sliders and other common widgets, use the [controls](./con
 An element is hit when:
 
 - `RaycastTarget` is on (the default), and
-- it draws something: a visible box (background, border or shadow), a text, or an image.
+- it draws something: a visible box (background, border or shadow), or a content that draws something, such as a text or an image.
 
 Containers without a visible box never block the pointer, so there is no need to turn off `RaycastTarget` on layout containers. To make an invisible area receive hits, give it a background color with a very small alpha.
 

@@ -7,7 +7,7 @@ sidebar_position: 5
 
 ## YauiImage
 
-`YauiImage` draws a sprite over its content box (inside its padding and border), on top of its [box](./elements.mdx#box-style). It can have a background, a border and a shadow at the same time.
+`YauiImage` is a [content](./elements.mdx#element-types) that draws a sprite over the content box of its element (inside its padding and border), on top of the element's [box](./elements.mdx#box-style). The element can have a background, a border and a shadow at the same time.
 
 | Property | Description |
 |---|---|
@@ -20,7 +20,7 @@ sidebar_position: 5
 
 ### Types
 
-- **Simple** stretches the sprite over the content box. The corner radii of the box also round the image.
+- **Simple** stretches the sprite over the content box. The corner radii of the element's box also round the image.
 - **Sliced** is a 9-slice: the borders of the sprite (set in the Sprite Editor) keep their size, and the center stretches.
 - **Filled** draws a part of the simple image, like uGUI's filled images:
   - `Horizontal` and `Vertical` fill along an axis.
@@ -36,7 +36,7 @@ image.FillAmount = 0.75f;
 
 ## YauiRawImage
 
-`YauiRawImage` draws any texture: a render texture, a video, or a texture that is not a sprite. `UvRect` selects the part of the texture to draw, in UVs from 0 to 1 (Y up). Textures do not repeat. The corner radii of the box also round the image.
+`YauiRawImage` is a content that draws any texture: a render texture, a video, or a texture that is not a sprite. `UvRect` selects the part of the texture to draw, in UVs from 0 to 1 (Y up). Textures do not repeat. The corner radii of the element's box also round the image.
 
 ## Textures and draw calls
 

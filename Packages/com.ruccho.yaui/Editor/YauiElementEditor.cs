@@ -11,9 +11,9 @@ namespace Yaui.Editor
     /// position of absolutely positioned ones. The Transform tools are hidden while an element is selected (the
     /// Transform is ignored except for the hierarchy).
     /// </summary>
-    [CustomEditor(typeof(YauiElement), true)]
+    [CustomEditor(typeof(YauiElement))]
     [CanEditMultipleObjects]
-    internal class YauiElementEditor : UnityEditor.Editor
+    internal sealed class YauiElementEditor : UnityEditor.Editor
     {
         private static readonly Color OutlineColor = new(0.3f, 0.7f, 1f, 1f);
         private static readonly Color MarginColor = new(0.98f, 0.8f, 0.6f, 0.35f);
@@ -54,16 +54,10 @@ namespace Yaui.Editor
             EditorGUILayout.Space();
             var iterator = serializedObject.GetIterator();
             for (var enter = true; iterator.NextVisible(enter); enter = false)
-                if (iterator.name is not ("m_Script" or "layout") && !DrawProperty(iterator))
+                if (iterator.name is not ("m_Script" or "layout"))
                     EditorGUILayout.PropertyField(iterator, true);
 
             serializedObject.ApplyModifiedProperties();
-        }
-
-        /// <summary>Draws a property of a derived element in its own way, or returns false for the default field.</summary>
-        protected virtual bool DrawProperty(SerializedProperty property)
-        {
-            return false;
         }
 
         private void DrawLayout()

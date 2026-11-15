@@ -59,4 +59,6 @@ var item = go.GetComponent<YauiElement>();
 item.BackgroundColor = Color.white;
 ```
 
+Adding a content adds its element too: `new GameObject("Label", typeof(YauiText))` creates a text element, and `GetComponent<YauiText>().Element` is its element.
+
 An element registers with its panel when it is enabled, and releases its data when it is disabled or destroyed. Elements work in Edit mode too (`ExecuteAlways`).

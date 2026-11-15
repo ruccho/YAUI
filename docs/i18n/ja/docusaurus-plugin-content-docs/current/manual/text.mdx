@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # テキスト
 
-`YauiText` はテキストを描画する要素です。UI Toolkit のテキストエンジンである Unity の **Advanced Text Generator** (ATG) を使い、次の機能を提供します。
+`YauiText` は、要素の上にテキストを描画する[コンテンツ](./elements.mdx#element-types)です。UI Toolkit のテキストエンジンである Unity の **Advanced Text Generator** (ATG) を使い、次の機能を提供します。
 
 - シェーピング (アラビア文字やデーヴァナーガリーなどの文字体系のため)
 - フォントにない文字の OS フォントへのフォールバック
@@ -35,9 +35,9 @@ sidebar_position: 4
 
 ## サイズ {#size}
 
-`Width` または `Height` が `Auto` のとき、テキストの要素はレイアウトによって計測されます。`WordWrap` が有効なら、テキストはレイアウトが与えた幅で折り返されます。
+要素の `Width` または `Height` が `Auto` のとき、テキストはレイアウトによって計測されます。`WordWrap` が有効なら、テキストはレイアウトが与えた幅で折り返されます。
 
-`YauiText` は子の要素をレイアウトしません。子は無視されます。
+`YauiText` を持つ要素は子の要素をレイアウトしません。子は無視されます。
 
 `Overflow = Ellipsis` では、テキストは幅 (折り返しなしの場合) または高さ (折り返しありの場合) からはみ出したところで切られます。
 

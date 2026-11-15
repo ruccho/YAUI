@@ -11,7 +11,7 @@ sidebar_position: 1
 
 ```
 Button     YauiElement (the background), YauiButton
-└─ Label   YauiText
+└─ Label   YauiElement, YauiText
 ```
 
 ```csharp
@@ -25,8 +25,8 @@ button.OnClick.AddListener(() => Debug.Log("Clicked"));
 ```
 Toggle       YauiElement, YauiToggle
 ├─ Box       YauiElement (the frame)
-│  └─ Check  YauiImage (the Graphic)
-└─ Label     YauiText
+│  └─ Check  YauiElement, YauiImage (the Graphic)
+└─ Label     YauiElement, YauiText
 ```
 
 | Member | Description |

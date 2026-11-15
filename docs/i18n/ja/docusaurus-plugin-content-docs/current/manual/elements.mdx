@@ -16,7 +16,18 @@ sidebar_position: 2
 | `YauiImage` | ボックスの上にスプライト (シンプル、9 スライス、フィル)。[画像](./images.mdx)を参照してください。 |
 | `YauiRawImage` | ボックスの上に任意のテクスチャ。[画像](./images.mdx)を参照してください。 |
 
-`YauiText`、`YauiImage`、`YauiRawImage` は `YauiElement` の派生クラスなので、レイアウト、ボックス、描画変換も持ちます。要素のコンポーネントは 1 つの GameObject に 1 つだけにしてください。
+`YauiText`、`YauiImage`、`YauiRawImage` は**コンテンツ** (`YauiContent`) です。uGUI の `Graphic` が `RectTransform` の上に描画するのと同じように、同じ GameObject の `YauiElement` の上に描画します。コンテンツを追加すると `YauiElement` も一緒に追加されます。レイアウト、ボックス、描画変換など、このページで説明するプロパティは要素が持ち、コンテンツはボックスの上、子の下に描画されます。1 つの GameObject に持てるコンテンツは 1 つまでです。
+
+コンテンツの要素は `Element` で、要素のコンテンツは `YauiElement.Content` で得られます。
+
+```csharp
+image.Element.Layout = layout;
+text.Element.Opacity = 0.5f;
+
+var label = element.Content as YauiText;
+```
+
+コンテンツは実行中に追加や削除ができます。そのとき、要素は子をレイアウトし直します。独自のコンテンツを書くには[カスタム要素](./custom-elements.mdx)を参照してください。
 
 同じ GameObject 上の要素と組み合わせて使うコンポーネントもあります: `YauiPanel`、`YauiMask`、`YauiRaycaster`、そして[コントロール](./controls/index.mdx)です。
 
@@ -90,3 +101,23 @@ element.BackgroundColor = Color.red;
 | `RaycastTarget` | 要素がポインターイベントを受け取るかどうか。[入力](./input.mdx)を参照してください。 |
 | `Material` | この要素のカスタムマテリアル。[カスタムシェーダー](./custom-shaders.mdx)を参照してください。 |
 | `LayoutRect` | 最後のレイアウトによるボックス。親のボックスからの相対位置です。[レイアウト](./layout.mdx#reading-the-result)を参照してください。 |
+
+## 0.4 からの移行 {#migrating-from-04}
+
+YAUI 0.4 では、`YauiText`、`YauiImage`、`YauiRawImage` は `YauiElement` の派生クラスで、レイアウト、ボックスなどの要素のプロパティをそれぞれが保存していました。現在はこれらは `YauiElement` と同じ GameObject に置くコンテンツであり、`YauiElement` は sealed です。
+
+スクリプトでは、要素のプロパティは要素を通して設定します。`image.Layout = layout` は `image.Element.Layout = layout` に、`text.Opacity = 0.5f` は `text.Element.Opacity = 0.5f` になります。カスタム要素は `YauiElement` ではなく `YauiContent` を継承します。[カスタム要素](./custom-elements.mdx#elements-of-yaui-04)を参照してください。
+
+Prefab とシーンは、メニューの **Tools > YAUI > Migrate 0.4 Elements...** で移行します。事前にプロジェクトをバックアップし、0.4 のシーンや Prefab を新しいバージョンで保存する前に実行してください。`YauiElement` 型のフィールドから画像やテキストへの参照は、Unity が読み込むときに捨てるため、移行はこれをファイルから読み取ります。
+
+移行は、Assets の下にあり、コンテンツを使う Prefab を開いて保存し、続いてシーンを開いて保存します。Prefab は、それを使う Prefab やシーンより先に移行されます。
+
+移行は、コンテンツごとに次のことを行います。
+
+- コンテンツの GameObject で、コンテンツの上に `YauiElement` を追加し、コンテンツのレイアウト、ボックス、描画変換、不透明度、クリップ、レイキャスト対象、マテリアルをコピーします。
+- コンテンツを参照していた参照を要素に向けます。対象は `YauiElement` 型のフィールドと、`YauiElement` のメンバーを呼ぶ UnityEvent の永続的な呼び出しです。
+- Prefab インスタンスでのこれらのデータのオーバーライドを、Prefab の要素に移します。
+
+移行はアニメーションクリップを変更しません。画像やテキストのこれらのデータをアニメーションさせていたクリップは、手作業で `YauiElement` にバインドし直してください。
+
+移行されるまで、コンテンツの Inspector には警告が表示され、コンテンツは何も描画しません。

@@ -248,7 +248,7 @@ namespace Yaui.Showcase
 
         void UpdateMinimap(float dt)
         {
-            _radar.Rotation += dt * 120f;
+            _radar.Element.Rotation += dt * 120f;
 
             // 24 world units from the player to the rim. Only transforms change: no layout.
             const float scale = 110f / 24f;

@@ -62,17 +62,17 @@ namespace Yaui.Tests
         {
             var label = CreateLabel(CreateRoot(), "Hello");
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(new Vector2(50f, 20f), label.LayoutRect.size);
+            Assert.AreEqual(new Vector2(50f, 20f), label.Element.LayoutRect.size);
 
-            var layout = label.Layout;
+            var layout = label.Element.Layout;
             layout.width = 30f;
-            label.Layout = layout;
+            label.Element.Layout = layout;
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(new Vector2(30f, 40f), label.LayoutRect.size, "Three columns: two lines.");
+            Assert.AreEqual(new Vector2(30f, 40f), label.Element.LayoutRect.size, "Three columns: two lines.");
 
             label.Text = "Hello world";
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(80f, label.LayoutRect.height, "Measured again after the text changed.");
+            Assert.AreEqual(80f, label.Element.LayoutRect.height, "Measured again after the text changed.");
         }
 
         [Test]
@@ -80,14 +80,14 @@ namespace Yaui.Tests
         {
             var root = CreateRoot();
             var label = CreateLabel(root, "Hi");
-            var box = label.Box;
+            var box = label.Element.Box;
             box.backgroundColor = Color.white;
-            label.Box = box;
+            label.Element.Box = box;
             YauiPanel.ForceUpdate();
 
             Assert.AreEqual(2, label.PrimitiveCount);
-            var glyph = Content(label, 1);
-            Assert.AreEqual((uint)label.NodeSlot, glyph.Node);
+            var glyph = Content(label.Element, 1);
+            Assert.AreEqual((uint)label.Element.NodeSlot, glyph.Node);
             Assert.AreEqual(PrimitiveFlags.Text, glyph.Flags & (PrimitiveFlags)0xffffu);
             Assert.AreEqual(10f, glyph.Rect.x);
             Assert.AreEqual(label.Atlas, YauiSystem.Textures.Get(PrimitiveTexture.IdOf(glyph.Flags)));
@@ -95,13 +95,13 @@ namespace Yaui.Tests
 
             // The box, then the whole block of the content.
             var state = root.PanelState;
-            Assert.AreEqual(1 + label.ContentRange.Capacity, state.DrawCount);
+            Assert.AreEqual(1 + label.Element.ContentRange.Capacity, state.DrawCount);
 
             // More primitives than the block holds: a new block in the draw order.
             label.Text = "Hello world";
             YauiPanel.ForceUpdate();
             Assert.AreEqual(11, label.PrimitiveCount);
-            Assert.AreEqual(1 + label.ContentRange.Capacity, state.DrawCount);
+            Assert.AreEqual(1 + label.Element.ContentRange.Capacity, state.DrawCount);
         }
 
         [Test]
@@ -113,10 +113,10 @@ namespace Yaui.Tests
             YauiPanel.ForceUpdate();
 
             Assert.AreEqual(7, label.PrimitiveCount);
-            Assert.IsTrue((Content(label, 0).Flags & PrimitiveFlags.Shadow) != 0, "Shadows come first.");
-            Assert.AreEqual(1f, Content(label, 0).Rect.x, "Offset by the shadow.");
-            Assert.IsTrue((Content(label, 3).Flags & PrimitiveFlags.Shadow) == 0);
-            var underline = Content(label, 6);
+            Assert.IsTrue((Content(label.Element, 0).Flags & PrimitiveFlags.Shadow) != 0, "Shadows come first.");
+            Assert.AreEqual(1f, Content(label.Element, 0).Rect.x, "Offset by the shadow.");
+            Assert.IsTrue((Content(label.Element, 3).Flags & PrimitiveFlags.Shadow) == 0);
+            var underline = Content(label.Element, 6);
             Assert.AreEqual(0, PrimitiveTexture.IdOf(underline.Flags), "A plain rectangle.");
             Assert.AreEqual(30f, underline.Rect.z);
 
@@ -124,7 +124,7 @@ namespace Yaui.Tests
             label.Shadow = false;
             YauiPanel.ForceUpdate();
             Assert.AreEqual(4, label.PrimitiveCount);
-            Assert.AreEqual(0f, Content(label, 5).Rect.z);
+            Assert.AreEqual(0f, Content(label.Element, 5).Rect.z);
         }
 
         [Test]
@@ -136,7 +136,7 @@ namespace Yaui.Tests
             Assert.IsNotNull(YauiSystem.Textures.Get(id));
 
             label.enabled = false;
-            Assert.AreEqual(0, label.ContentRange.Capacity);
+            Assert.AreEqual(0, label.Element.ContentRange.Capacity);
             Assert.IsNull(YauiSystem.Textures.Get(id), "The only reference was released.");
 
             label.enabled = true;
@@ -173,21 +173,21 @@ namespace Yaui.Tests
             var calls = 0;
 
             // Centers the label on x = 100 from its own size, as a pivot would.
-            label.LayoutApplied += () =>
+            label.Element.LayoutApplied += () =>
             {
                 calls++;
-                var layout = label.Layout;
-                layout.margin.left = 100f - label.LayoutRect.width * 0.5f;
-                label.Layout = layout;
+                var layout = label.Element.Layout;
+                layout.margin.left = 100f - label.Element.LayoutRect.width * 0.5f;
+                label.Element.Layout = layout;
             };
 
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(new Rect(75f, 0f, 50f, 20f), label.LayoutRect);
+            Assert.AreEqual(new Rect(75f, 0f, 50f, 20f), label.Element.LayoutRect);
             Assert.Greater(calls, 0);
 
             label.Text = "Hello world";
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(new Rect(45f, 0f, 110f, 20f), label.LayoutRect, "Placed from the new size, not the old.");
+            Assert.AreEqual(new Rect(45f, 0f, 110f, 20f), label.Element.LayoutRect, "Placed from the new size, not the old.");
         }
 
         [Test]
@@ -196,12 +196,64 @@ namespace Yaui.Tests
             var root = CreateRoot();
             var go = new GameObject("Throwing");
             go.transform.SetParent(root.transform, false);
-            var element = go.AddComponent<ThrowingMeasureElement>();
+            var content = go.AddComponent<ThrowingMeasureElement>();
 
             // Logged at every measurement, which Yoga may repeat.
             LogAssert.ignoreFailingMessages = true;
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(Vector2.zero, element.LayoutRect.size);
+            Assert.AreEqual(Vector2.zero, content.Element.LayoutRect.size);
+        }
+
+        [Test]
+        public void ContentAddedToAnElementReplacesItsChildrenAndGoesAway()
+        {
+            var root = CreateRoot();
+            var go = new GameObject("Element");
+            go.transform.SetParent(root.transform, false);
+            var element = go.AddComponent<YauiElement>();
+            var childObject = new GameObject("Child");
+            childObject.transform.SetParent(go.transform, false);
+            var child = childObject.AddComponent<YauiElement>();
+            var childLayout = child.Layout;
+            childLayout.width = 40f;
+            childLayout.height = 30f;
+            child.Layout = childLayout;
+            YauiPanel.ForceUpdate();
+            Assert.AreEqual(new Vector2(40f, 30f), element.LayoutRect.size, "Sized by the child.");
+
+            var atlas = new Texture2D(256, 256, TextureFormat.Alpha8, false) { hideFlags = HideFlags.DontSave };
+            _created.Add(atlas);
+            var label = go.AddComponent<MonospaceLabel>();
+            label.Atlas = atlas;
+            label.Text = "Hello";
+            YauiPanel.ForceUpdate();
+            Assert.AreSame(label, element.Content);
+            Assert.AreEqual(new Vector2(50f, 20f), element.LayoutRect.size, "Measured by the content.");
+            Assert.AreEqual(5, label.PrimitiveCount);
+            Assert.AreEqual(-1, child.DfsIndex, "A measured element has no children.");
+
+            Object.DestroyImmediate(label);
+            YauiPanel.ForceUpdate();
+            Assert.IsNull(element.Content);
+            Assert.AreEqual(0, element.ContentRange.Capacity);
+            Assert.AreEqual(new Vector2(40f, 30f), element.LayoutRect.size, "Sized by the child again.");
+            Assert.GreaterOrEqual(child.DfsIndex, 0);
+        }
+
+        [Test]
+        public void ContentEnabledBeforeTheElementIsDrawnOnceTheElementIsEnabled()
+        {
+            var label = CreateLabel(CreateRoot(), "Hi");
+            var element = label.Element;
+            element.enabled = false;
+            label.enabled = false;
+            label.enabled = true;
+            Assert.AreEqual(0, label.PrimitiveCount, "Not registered without the element.");
+
+            element.enabled = true;
+            YauiPanel.ForceUpdate();
+            Assert.AreEqual(2, label.PrimitiveCount);
+            Assert.AreEqual(new Vector2(20f, 20f), element.LayoutRect.size);
         }
     }
 }

@@ -4,12 +4,12 @@ using UnityEngine;
 namespace Yaui.Tests.External
 {
     /// <summary>
-    /// A text-like element built on the public API only, as a package outside YAUI would: monospace glyphs from a
+    /// A text-like content built on the public API only, as a package outside YAUI would: monospace glyphs from a
     /// distance field atlas of 16 x 16 cells indexed by character code, wrapped at the available width. This assembly
     /// has no access to the internals of YAUI.
     /// </summary>
     [AddComponentMenu("")]
-    public class MonospaceLabel : YauiElement
+    public class MonospaceLabel : YauiContent
     {
         public const float Advance = 10f;
         public const float LineHeight = 20f;

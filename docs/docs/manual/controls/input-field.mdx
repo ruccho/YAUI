@@ -18,8 +18,8 @@ Selecting the input field starts editing. Enter (in a single line field), Escape
 ```
 InputField        YauiElement (the frame), YauiInputField
 └─ TextArea       YauiElement (ClipChildren)
-   ├─ Placeholder YauiText
-   └─ Text        YauiText (the TextComponent)
+   ├─ Placeholder YauiElement, YauiText
+   └─ Text        YauiElement, YauiText (the TextComponent)
 ```
 
 The input field creates the caret and the selection as elements next to the text, in its parent (they are not saved). Make that parent clip its children (`ClipChildren`), so that long texts scroll inside it.

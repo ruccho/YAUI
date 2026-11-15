@@ -7,7 +7,7 @@ namespace Yaui.Showcase
     /// A small bar chart in one element: a rounded bar per value (0..1) over the content box, growing from the
     /// bottom, written as primitives of the uber shader. Sparklines of a table need no element per bar.
     /// </summary>
-    public sealed class BarsElement : YauiElement
+    public sealed class BarsElement : YauiContent
     {
         private static YauiPrimitive[] _buffer = new YauiPrimitive[32];
 

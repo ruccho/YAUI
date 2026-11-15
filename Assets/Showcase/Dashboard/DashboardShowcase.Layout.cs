@@ -128,7 +128,7 @@ namespace Yaui.Showcase
             var text = Ui.Text(area, "Text", "", 14f, Pal.Text);
             var input = search.gameObject.AddComponent<YauiInputField>();
             input.TextComponent = text;
-            input.Placeholder = placeholder;
+            input.Placeholder = placeholder.Element;
             input.CaretColor = Pal.Accent;
             input.Colors = Ui.Tints(0.97f, 0.94f);
             input.OnValueChanged.AddListener(OnSearch);
@@ -197,7 +197,7 @@ namespace Yaui.Showcase
             var itemText = Ui.Text(item, "Text", "", 14f, Pal.Text, Lay.Col.Grow());
             var mark = Ui.Image(item, "Mark", _icons[(int)Icon.Check], 12f, Pal.Accent);
             var toggle = item.gameObject.AddComponent<YauiToggle>();
-            toggle.Graphic = mark;
+            toggle.Graphic = mark.Element;
             toggle.Colors = Ui.Tints(0.94f, 0.88f);
             template.gameObject.SetActive(false);
 

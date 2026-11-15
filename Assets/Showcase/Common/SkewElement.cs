@@ -7,7 +7,7 @@ namespace Yaui.Showcase
     /// With a <see cref="YauiMask"/> on the same GameObject, the children are cut to the parallelogram (the mask
     /// takes the shape of the content).
     /// </summary>
-    public sealed class SkewElement : YauiElement
+    public sealed class SkewElement : YauiContent
     {
         private static readonly YauiPrimitive[] Buffer = new YauiPrimitive[1];
 
@@ -80,7 +80,7 @@ namespace Yaui.Showcase
             if (!IsRegistered) return;
 
             // The skewed shape stays inside the box: the rect is narrower by the shift of its top.
-            var size = LayoutRect.size;
+            var size = Element.LayoutRect.size;
             var shift = Mathf.Abs(_skew) * size.y;
             var rect = new Rect(_skew >= 0f ? 0f : shift, 0f, Mathf.Max(size.x - shift, 0f), size.y);
             var primitive = YauiPrimitive.Rectangle(rect, _color)

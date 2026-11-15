@@ -275,7 +275,7 @@ namespace Yaui.Showcase
 
             // The pages slide inside the mask.
             _pageShown = Mathf.Lerp(_pageShown, _page, 1f - Mathf.Exp(-dt * 7f));
-            _strip.Translate = new Vector2(-_pageShown * _banner.LayoutRect.width, 0f);
+            _strip.Translate = new Vector2(-_pageShown * _banner.Element.LayoutRect.width, 0f);
             for (var i = 0; i < _dots.Count; i++)
             {
                 var active = Mathf.Clamp01(1f - Mathf.Abs(_pageShown - i));
@@ -527,9 +527,9 @@ namespace Yaui.Showcase
                 _toastTime = Mathf.Min(_toastTime + dt * 0.8f, 1f);
                 var rise = 110f * (1f - Mathf.Exp(-_toastTime * 5f));
                 var pop = 1f + 0.6f * Mathf.Exp(-_toastTime * 16f);
-                _toast.Translate = _toastAt - new Vector2(200f, 40f + rise);
-                _toast.Scale = new Vector2(pop, pop);
-                _toast.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, _toastTime);
+                _toast.Element.Translate = _toastAt - new Vector2(200f, 40f + rise);
+                _toast.Element.Scale = new Vector2(pop, pop);
+                _toast.Element.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, _toastTime);
             }
         }
 

@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # Text
 
-`YauiText` is an element that draws text. It uses Unity's **Advanced Text Generator** (ATG), the text engine of UI Toolkit, which provides:
+`YauiText` is a [content](./elements.mdx#element-types) that draws text on its element. It uses Unity's **Advanced Text Generator** (ATG), the text engine of UI Toolkit, which provides:
 
 - Shaping (for scripts such as Arabic and Devanagari)
 - Fallback to OS fonts for characters that the font does not have
@@ -35,9 +35,9 @@ The outline width and the shadow blur are limited by the distance field of the f
 
 ## Size
 
-When its `Width` or `Height` is `Auto`, a text element is measured by the layout. With `WordWrap`, the text wraps at the width that the layout gives it.
+When the `Width` or `Height` of its element is `Auto`, a text is measured by the layout. With `WordWrap`, the text wraps at the width that the layout gives it.
 
-`YauiText` does not lay out child elements: its children are ignored.
+The element of a `YauiText` does not lay out child elements: its children are ignored.
 
 With `Overflow = Ellipsis`, the text is cut where it overflows the width (without word wrap) or the height (with word wrap).
 

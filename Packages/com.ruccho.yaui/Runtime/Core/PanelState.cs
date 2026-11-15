@@ -770,13 +770,20 @@ namespace Yaui.Core
                     _childBuffer.Add(child);
 
             var end = _childBuffer.Count;
+            var yoga = element.Yoga;
             if (!element.LaysOutChildren)
             {
+                // A content that measures the element came: the node takes its measure function at the preparation.
+                if (yoga.ChildCount > 0) yoga.ClearChildren();
+
                 _childBuffer.RemoveRange(start, end - start);
                 return;
             }
 
-            SyncYogaChildren(element.Yoga, start, end);
+            // A content that measured the element went: nodes with a measure function have no children.
+            if (yoga.HasMeasureFunc) yoga.SetMeasureFunction(null);
+
+            SyncYogaChildren(yoga, start, end);
             for (var i = start; i < end; i++) Visit(_childBuffer[i], index);
 
             _subtreeEnd[index] = Elements.Count;

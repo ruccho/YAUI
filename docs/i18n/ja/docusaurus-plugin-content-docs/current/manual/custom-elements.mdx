@@ -5,9 +5,17 @@ sidebar_position: 9.7
 
 # カスタム要素
 
-要素は、ボックスの上に独自の内容を、ほかの要素と同じドローコールで描けます。`YauiElement` を継承し、**プリミティブ**を与えます。プリミティブは Uber シェーダーが描く Quad 1 つで、`YauiText` のグリフや `YauiImage` の画像も同じ仕組みで作られています。テキストのように、内容から自分の大きさを決めることもできます。テキストレンダラー、アイコンフォント、チャートなどをパッケージの外で書けます。
+要素は、ボックスの上に独自の内容を、ほかの要素と同じドローコールで描けます。`YauiContent` を継承したコンポーネントを追加し、**プリミティブ**を与えます。プリミティブは Uber シェーダーが描く Quad 1 つで、`YauiText` のグリフや `YauiImage` の画像も、同じ仕組みで作られたコンテンツです。テキストのように、描く内容から要素の大きさを決めることもできます。テキストレンダラー、アイコンフォント、チャートなどをパッケージの外で書けます。
 
 プリミティブは Uber シェーダーの形状を使います。角丸とボーダーのある矩形、画像、符号付き距離場 (SDF) のグリフです。ほかのシェーダーは[カスタムシェーダー](./custom-shaders.mdx)、メッシュは[パーティクルとメッシュ](./particles-and-meshes.mdx)を参照してください。
+
+## コンテンツと要素 {#contents-and-elements}
+
+`YauiElement` は sealed です。カスタム要素は、独自のコンテンツを隣に置いた `YauiElement` です。uGUI で `RectTransform` の隣に `Graphic` を置くのと同じです。`YauiContent` は `YauiElement` を必要とするため、コンテンツを追加すると要素も追加されます。レイアウト、ボックス、描画変換、不透明度、クリップは要素が持ち、コンテンツはボックスの上に何を描くかだけを決めます。コンテンツの要素は `Element` で、要素のコンテンツは `YauiElement.Content` で得られます。
+
+1 つの GameObject に持てるコンテンツは 1 つまでです。コンテンツは実行中に追加や削除ができ、そのとき要素は子をレイアウトし直します。
+
+子を並べたり動かしたりするだけで何も描かないコンポーネントには、コンテンツは必要ありません。`[RequireComponent(typeof(YauiElement))]` を付けた普通の `MonoBehaviour` を書き、`LayoutApplied` イベントや `Translate` などの要素の API を使ってください。
 
 ## プリミティブ {#primitives}
 
@@ -36,12 +44,23 @@ sidebar_position: 9.7
 
 | メソッド | 呼ばれるとき |
 |---|---|
-| `OnRegistered` | 要素がパネルに加わったとき。それ以前に書いた内容は消えています。 |
+| `OnRegistered` | コンテンツが描かれ始めるとき。パネルの中で要素かコンテンツが有効になったとき、または要素が別のパネルに移ったときです。それ以前に書いた内容は消えています。 |
 | `OnLayoutApplied` | 描画の直前に 1 フレーム 1 回、要素のレイアウトが変わったとき。ここで書いた内容はこのフレームに描かれます。 |
-| `OnBoxChanged` | 角丸などのボックスのスタイルが変わったとき。 |
-| `OnUnregistering` | 要素がパネルから外れるとき。テクスチャはここで解放します。 |
+| `OnBoxChanged` | 角丸 (`Element.Box.cornerRadius`) などの、要素のボックスのスタイルが変わったとき。 |
+| `OnUnregistering` | コンテンツが描かれなくなるとき。要素がパネルから外れたとき、またはコンテンツが無効になったときです。テクスチャはここで解放します。 |
 
-`IsRegistered` が false の間、`SetContent` は何もしません。`SetContent(index, primitive)` はプリミティブを 1 つ置き換え、`ClearContent` はすべて取り除きます。見えるボックスがなくてもポインターのイベントを受けるには `HasVisibleContent` をオーバーライドし、値が変わったら `SyncHittable` を呼びます。
+要素は、要素とコンテンツの両方が有効な間、どちらが先に有効になったかにかかわらず、これらのメソッドを呼びます。`IsRegistered` が false の間、`SetContent` は何もしません。`SetContent(index, primitive)` はプリミティブを 1 つ置き換え、`ContentCount` はプリミティブの数で、`ClearContent` はすべて取り除きます。
+
+`YauiContent` は `OnEnable`、`OnDisable`、`OnValidate`、`OnDidApplyAnimationProperties` を使います。これらは protected virtual のメソッドなので、オーバーライドして基底のメソッドを呼んでください。
+
+次のプロパティで、コンテンツについて要素に伝えます。
+
+| プロパティ | true のときの意味 | 既定値 |
+|---|---|---|
+| `HasVisibleContent` | コンテンツが何かを描いている。見えるボックスがなくても、要素はポインターのイベントを受けます。値が変わったら `SyncHittable` を呼びます。 | `false` |
+| `AcceptsChildren` | 子の要素をレイアウトし、描画する。 | `true` |
+| `ContentIsMaskShape` | 内容がある間、要素の `YauiMask` がボックスではなく内容の形状 (画像のアルファ) を使う。 | `false` |
+| `MeasuresContent` | 要素の大きさを内容から決める。[内容を計測する](#measuring-the-content)を参照してください。 | `false` |
 
 ## テクスチャ {#textures}
 
@@ -55,7 +74,7 @@ sidebar_position: 9.7
 
 ## 内容を計測する {#measuring-the-content}
 
-内容から大きさが決まる要素は、`MeasuresContent` をオーバーライドして true を返し、`MeasureContent` でレイアウトの制約の中での内容の大きさを返します。
+要素の大きさを内容から決めるコンテンツは、`MeasuresContent` をオーバーライドして true を返し、`MeasureContent` でレイアウトの制約の中での内容の大きさを返します。
 
 | モード | 意味 |
 |---|---|
@@ -63,7 +82,7 @@ sidebar_position: 9.7
 | `Exactly` | 大きさはその値 |
 | `AtMost` | 大きさはその値以下 |
 
-`MeasureContent` はレイアウトの途中で、**ワーカースレッドで**呼ばれます。制約を変えて何度も呼ばれることがあり、ほかの要素と同時に呼ばれることもあります。Unity のオブジェクトには触れず、`OnPrepareMeasure` で取っておいた状態だけを読んでください。`OnPrepareMeasure` は、内容を計測し直すレイアウトの前にメインスレッドで呼ばれます。内容の大きさが変わりうるときは `MarkMeasureDirty` を呼びます。内容を計測する要素は子を持ちません。
+`MeasureContent` はレイアウトの途中で、**ワーカースレッドで**呼ばれます。制約を変えて何度も呼ばれることがあり、ほかの要素と同時に呼ばれることもあります。Unity のオブジェクトには触れず、`OnPrepareMeasure` で取っておいた状態だけを読んでください。`OnPrepareMeasure` は、内容を計測し直すレイアウトの前にメインスレッドで呼ばれます。内容の大きさが変わりうるときは `MarkMeasureDirty` を呼びます。コンテンツが大きさを計測する要素は子を持ちません。
 
 ## 例 {#example}
 
@@ -74,7 +93,7 @@ using System;
 using UnityEngine;
 using Yaui;
 
-public class MonospaceLabel : YauiElement
+public class MonospaceLabel : YauiContent
 {
     const float Advance = 10f;
     const float LineHeight = 20f;
@@ -162,4 +181,8 @@ public class MonospaceLabel : YauiElement
 }
 ```
 
-パッケージのテストでは、YAUI の内部にアクセスできないアセンブリ (`Tests/External`) でこの要素を作っています。
+パッケージのテストでは、YAUI の内部にアクセスできないアセンブリ (`Tests/External`) でこのコンテンツを作っています。
+
+## YAUI 0.4 の要素 {#elements-of-yaui-04}
+
+YAUI 0.4 では、カスタム要素は `YauiElement` を継承し、その protected virtual のメソッドをオーバーライドしていました。代わりに `YauiContent` を継承してください。メソッドの名前と意味は同じです。`this` のレイアウト、ボックス、そのほかの要素のプロパティを読み書きしていたコードは、`Element` を通します (`Element.Layout`、`Element.Box` など)。先に基底クラスを変更し、それから [0.4 からの移行](./elements.mdx#migrating-from-04)のとおりに Prefab とシーンを移行してください。移行は、独自のコンテンツの要素のデータもその要素に移します。

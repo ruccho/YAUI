@@ -6,7 +6,7 @@ namespace Yaui.Editor
     /// <summary>Shows the fill properties only for filled images, with the fill origin of the fill method.</summary>
     [CustomEditor(typeof(YauiImage), true)]
     [CanEditMultipleObjects]
-    internal class YauiImageEditor : YauiElementEditor
+    internal class YauiImageEditor : YauiContentEditor
     {
         protected override bool DrawProperty(SerializedProperty property)
         {

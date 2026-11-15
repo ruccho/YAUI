@@ -69,11 +69,11 @@ namespace Yaui
     }
 
     /// <summary>
-    /// An element that draws a sprite over its content box (inside the padding and border), on top of its box.
-    /// The corner radii of the box also round a simple image.
+    /// Draws a sprite over the content box of the element (inside the padding and border), on top of its box.
+    /// The corner radii of the box also round a simple image. A mask on the element takes the alpha of the sprite.
     /// </summary>
     [AddComponentMenu("YAUI/Image")]
-    public class YauiImage : YauiElement
+    public class YauiImage : YauiContent
     {
         [SerializeField] private Sprite sprite;
         [SerializeField] private Color color = Color.white;
@@ -280,7 +280,7 @@ namespace Yaui
         /// </summary>
         private float4 ImageRect()
         {
-            var c = ContentRect();
+            var c = Element.ContentRect();
             var r = _spriteTexture.GetDrawingRect(new Rect(c.x, c.y, c.z, c.w));
             return new float4(r.x, r.y, r.width, r.height);
         }
@@ -291,7 +291,7 @@ namespace Yaui
 
             // The rect's min corner is the top-left: the top of the sprite (v1).
             Buffer[0] = Primitive(ImageRect(), new float4(uv.x, uv.w, uv.z, uv.y))
-                .WithCornerRadius(Box.cornerRadius);
+                .WithCornerRadius(Element.Box.cornerRadius);
             return 1;
         }
 
@@ -332,7 +332,7 @@ namespace Yaui
                 }
 
                 rect[axis + 2] = filled;
-                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Box.cornerRadius);
+                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Element.Box.cornerRadius);
             }
             else
             {
@@ -341,7 +341,7 @@ namespace Yaui
                     // A quarter or a half circle filled counter-clockwise starts from the other end of its range.
                     from += range;
 
-                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Box.cornerRadius)
+                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Element.Box.cornerRadius)
                     .WithRadialFill(center, from, range * amount * (fillClockwise ? 1f : -1f));
             }
 
@@ -398,7 +398,7 @@ namespace Yaui
         private int WriteSliced()
         {
             // Trimmed margins keep their size, like the borders.
-            var content = ContentRect();
+            var content = Element.ContentRect();
             var drawn = _spriteTexture.GetDrawingRect(new Rect(content.x, content.y, content.z, content.w),
                 borderScale);
             var rect = new float4(drawn.x, drawn.y, drawn.width, drawn.height);

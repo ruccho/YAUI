@@ -4,12 +4,12 @@ using UnityEngine;
 namespace Yaui
 {
     /// <summary>
-    /// An element that draws any texture (a render texture, a video, a texture without a sprite) over its content
-    /// box, on top of its box. The corner radii of the box also round the image. Textures are never atlased: each
+    /// Draws any texture (a render texture, a video, a texture without a sprite) over the content box of the
+    /// element, on top of its box. The corner radii of the box also round the image. Textures are never atlased: each
     /// one takes a texture slot of the draw.
     /// </summary>
     [AddComponentMenu("YAUI/Raw Image")]
-    public class YauiRawImage : YauiElement
+    public class YauiRawImage : YauiContent
     {
         [SerializeField] private Texture texture;
         [SerializeField] private Color color = Color.white;
@@ -106,7 +106,7 @@ namespace Yaui
 
             Span<YauiPrimitive> primitive = stackalloc YauiPrimitive[1];
             primitive[0] = YauiPrimitive.Image(ContentBox, _boundTexture, uvRect, color)
-                .WithCornerRadius(Box.cornerRadius);
+                .WithCornerRadius(Element.Box.cornerRadius);
             SetContent(primitive);
         }
     }
