@@ -36,7 +36,7 @@ image.FillAmount = 0.75f;
 
 ## YauiRawImage {#yauirawimage}
 
-`YauiRawImage` は任意のテクスチャ (レンダーテクスチャ、動画、スプライトではないテクスチャ) を描画するコンテンツです。`UvRect` で描画するテクスチャの範囲を 0〜1 の UV (Y は上向き) で指定します。テクスチャは繰り返されません。要素のボックスの角丸は画像にも適用されます。
+`YauiRawImage` は任意のテクスチャ (レンダーテクスチャ、動画、スプライトではないテクスチャ) を描画するコンテンツです。`UvRect` で描画するテクスチャの範囲を 0〜1 の UV (Y は上向き) で指定します。テクスチャは繰り返されません。繰り返すには [`Yaui/Tiled Image`](./custom-shaders.mdx#tiled-images) シェーダーを使います。要素のボックスの角丸は画像にも適用されます。
 
 ## テクスチャとドローコール {#textures-and-draw-calls}
 
