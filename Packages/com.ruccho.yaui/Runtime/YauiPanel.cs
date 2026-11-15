@@ -129,8 +129,9 @@ namespace Yaui
         }
 
         /// <summary>
-        /// Where the panel appears in the Scene view: world space panels at <see cref="CanvasToWorld"/>, overlay
-        /// panels like uGUI's overlay canvases, one world unit per screen pixel with the bottom-left at the origin.
+        /// Where the panel appears in the Scene view: world space panels at <see cref="CanvasToWorld"/>, overlay and
+        /// camera panels like uGUI's overlay canvases, one world unit per screen pixel with the bottom-left at the
+        /// origin.
         /// </summary>
         public Matrix4x4 SceneViewCanvasToWorld
         {

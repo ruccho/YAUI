@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -480,9 +481,10 @@ namespace Yaui.Rendering
         {
             if (camera.cameraType == CameraType.SceneView)
             {
-                // Overlay panels as quads in the scene (world space panels are drawn by URP in every camera).
+                // Overlay and camera panels as quads in the scene (world space panels are drawn by URP in every
+                // camera).
                 foreach (var panel in YauiSystem.AllPanels)
-                    if (panel.HasDraws && panel.Panel.RenderMode == PanelRenderMode.Overlay)
+                    if (panel.HasDraws && panel.Panel.RenderMode != PanelRenderMode.World)
                     {
                         camera.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(_sceneViewPass);
                         return;
@@ -1057,6 +1059,7 @@ namespace Yaui.Rendering
         public void Dispose()
         {
             RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            _sceneViewPass.Dispose();
             _indices?.Dispose();
             _indices = null;
             foreach (var material in _uberMaterials) DestroyMaterial(material);
@@ -1079,10 +1082,15 @@ namespace Yaui.Rendering
             }
         }
 
-        /// <summary>Draws overlay panels in the Scene view with the world pass, at <see cref="YauiPanel.SceneViewCanvasToWorld"/>.</summary>
+        /// <summary>
+        /// Draws overlay and camera panels in the Scene view with the world pass, at
+        /// <see cref="YauiPanel.SceneViewCanvasToWorld"/>, in the order of <see cref="YauiPanel.SortOrder"/>. Elements
+        /// hidden in the Scene view (the visibility toggle of the Hierarchy) are not drawn.
+        /// </summary>
         private sealed class SceneViewRenderPass : ScriptableRenderPass
         {
             private readonly PanelRenderer _renderer;
+            private readonly List<PanelState> _panels = new();
             private readonly List<DrawItem> _draws = new();
             private readonly BlockPool _blocks = new();
 
@@ -1090,6 +1098,75 @@ namespace Yaui.Rendering
             {
                 this._renderer = renderer;
                 renderPassEvent = RenderPassEvent.AfterRenderingTransparents;
+            }
+
+#if UNITY_EDITOR
+            // Draw orders without the hidden elements, reused from the start each time a Scene view is recorded.
+            private readonly List<GraphicsBuffer> _filteredOrders = new();
+            private readonly HashSet<uint> _hiddenNodes = new();
+            private readonly HashSet<YauiCustomDraw> _hiddenCustomDraws = new();
+            private int _filteredCount;
+
+            /// <summary>
+            /// The draw order of a panel in the Scene view: the panel's own when none of its elements is hidden,
+            /// otherwise a copy where the primitives of hidden elements are the empty primitive 0. Mask shapes are
+            /// kept, so that the visible descendants of a hidden mask are still clipped by it. Fills
+            /// <see cref="_hiddenCustomDraws"/>.
+            /// </summary>
+            private GraphicsBuffer SceneViewOrder(PanelState panel)
+            {
+                _hiddenNodes.Clear();
+                _hiddenCustomDraws.Clear();
+                var visibility = UnityEditor.SceneVisibilityManager.instance;
+                var root = panel.Root;
+                if (root == null ||
+                    (!visibility.IsHidden(root.gameObject) && visibility.AreAllDescendantsVisible(root.gameObject)))
+                    return panel.OrderBuffer;
+
+                foreach (var element in panel.Elements)
+                {
+                    if (!element.IsRegisteredTo(panel) || !visibility.IsHidden(element.gameObject)) continue;
+
+                    _hiddenNodes.Add((uint)element.NodeSlot);
+                    if (element.CustomDraw != null) _hiddenCustomDraws.Add(element.CustomDraw);
+                }
+
+                if (_hiddenNodes.Count == 0) return panel.OrderBuffer;
+
+                var source = panel.DrawOrder;
+                var order = new NativeArray<uint>(Math.Max(source.Length, 1), Allocator.Temp);
+                NativeArray<uint>.Copy(source, order, source.Length);
+                foreach (var segment in panel.Segments)
+                {
+                    if (segment.Kind != SegmentKind.Draw) continue;
+
+                    for (var i = segment.Start; i < segment.Start + segment.Count; i++)
+                        if (_hiddenNodes.Contains(YauiSystem.Primitives.Read((int)order[i]).Node))
+                            order[i] = 0;
+                }
+
+                if (_filteredCount == _filteredOrders.Count) _filteredOrders.Add(null);
+                var buffer = _filteredOrders[_filteredCount];
+                if (buffer == null || buffer.count < order.Length)
+                {
+                    buffer?.Release();
+                    buffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, order.Length, sizeof(uint));
+                    _filteredOrders[_filteredCount] = buffer;
+                }
+
+                _filteredCount++;
+                buffer.SetData(order);
+                order.Dispose();
+                return buffer;
+            }
+#endif
+
+            public void Dispose()
+            {
+#if UNITY_EDITOR
+                foreach (var buffer in _filteredOrders) buffer?.Release();
+                _filteredOrders.Clear();
+#endif
             }
 
             private sealed class PassData
@@ -1103,19 +1180,35 @@ namespace Yaui.Rendering
                 var resourceData = frameData.Get<UniversalResourceData>();
                 _draws.Clear();
                 _blocks.Reset();
+                _panels.Clear();
                 foreach (var panel in YauiSystem.AllPanels)
                 {
-                    if (panel.Panel.RenderMode != PanelRenderMode.Overlay) continue;
+                    if (panel.Panel.RenderMode == PanelRenderMode.World) continue;
 
                     panel.FlushOrder();
-                    if (!panel.HasDraws || panel.OrderBuffer == null) continue;
+                    if (panel.HasDraws && panel.OrderBuffer != null) _panels.Add(panel);
+                }
 
+                _panels.Sort(SortOrderComparer.Instance);
+#if UNITY_EDITOR
+                _filteredCount = 0;
+#endif
+                foreach (var panel in _panels)
+                {
                     var matrix = panel.Panel.SceneViewCanvasToWorld;
+#if UNITY_EDITOR
+                    var orderBuffer = SceneViewOrder(panel);
+#else
+                    var orderBuffer = panel.OrderBuffer;
+#endif
                     for (var i = 0; i < panel.Segments.Count; i++)
                     {
                         var segment = panel.Segments[i];
                         if (segment.Kind == SegmentKind.Custom)
                         {
+#if UNITY_EDITOR
+                            if (_hiddenCustomDraws.Contains(segment.CustomDraw)) continue;
+#endif
                             _renderer.AddCustomDraws(_draws, panel, segment, true, matrix, default, 0f, _blocks);
                             continue;
                         }
@@ -1126,7 +1219,7 @@ namespace Yaui.Rendering
 
                         // A separate block: the game view draws of this frame use the segment's own.
                         var properties = new MaterialPropertyBlock();
-                        properties.SetBuffer(OrderId, panel.OrderBuffer);
+                        properties.SetBuffer(OrderId, orderBuffer);
                         properties.SetInt(OrderOffsetId, segment.Start);
                         properties.SetMatrix(PanelMatrixId, matrix);
                         _renderer.BindTextures(panel, segment, properties);

@@ -238,20 +238,74 @@ namespace Yaui.Editor
                 edges.FindPropertyRelative(nameof(Edges.right)));
         }
 
+        /// <summary>
+        /// Where an element appears in the Scene view: its transform in canvas space from the last propagation, and
+        /// the panel's canvas to the Scene view.
+        /// </summary>
+        private static bool TryGetSceneViewTransform(YauiElement element, out float2x2 linear,
+            out float2 translation, out Matrix4x4 toWorld)
+        {
+            linear = default;
+            translation = default;
+            toWorld = default;
+            if (element == null || element.NodeSlot <= 0 || !YauiSystem.IsInitialized) return false;
+
+            var panel = element.GetComponentInParent<YauiPanel>();
+            if (panel == null) return false;
+
+            var node = YauiSystem.Nodes.Gpu.Read(element.NodeSlot);
+            linear = new float2x2(node.Matrix.x, node.Matrix.y, node.Matrix.z, node.Matrix.w);
+            translation = node.Translation;
+            toWorld = panel.SceneViewCanvasToWorld;
+            return true;
+        }
+
+        // Framing (F, or a double click in the Hierarchy) goes to where the elements appear, not to their Transforms.
+        // The Scene view finds these two methods by name.
+        private bool HasFrameBounds()
+        {
+            foreach (var t in targets)
+                if (TryGetSceneViewTransform(t as YauiElement, out _, out _, out _))
+                    return true;
+
+            return false;
+        }
+
+        private Bounds OnGetFrameBounds()
+        {
+            var bounds = new Bounds();
+            var any = false;
+            foreach (var t in targets)
+            {
+                var element = t as YauiElement;
+                if (!TryGetSceneViewTransform(element, out var linear, out var translation, out var toWorld)) continue;
+
+                var size = (float2)element.LayoutRect.size;
+                foreach (var corner in new[] { float2.zero, new float2(size.x, 0f), size, new float2(0f, size.y) })
+                {
+                    var canvas = math.mul(linear, corner) + translation;
+                    var world = toWorld.MultiplyPoint3x4(new Vector3(canvas.x, canvas.y, 0f));
+                    if (any)
+                    {
+                        bounds.Encapsulate(world);
+                    }
+                    else
+                    {
+                        bounds = new Bounds(world, Vector3.zero);
+                        any = true;
+                    }
+                }
+            }
+
+            return bounds;
+        }
+
         private void OnSceneGUI()
         {
             var element = (YauiElement)target;
-            if (element.NodeSlot <= 0 || !YauiSystem.IsInitialized) return;
+            if (!TryGetSceneViewTransform(element, out var linear, out var translation, out var toWorld)) return;
 
-            var panel = element.GetComponentInParent<YauiPanel>();
-            if (panel == null) return;
-
-            // The node's world transform in canvas space, from the last propagation, then to the Scene view.
-            var node = YauiSystem.Nodes.Gpu.Read(element.NodeSlot);
             var size = (float2)element.LayoutRect.size;
-            var linear = new float2x2(node.Matrix.x, node.Matrix.y, node.Matrix.z, node.Matrix.w);
-            var translation = node.Translation;
-            var toWorld = panel.SceneViewCanvasToWorld;
             var toCanvas = toWorld.inverse;
 
             Vector3 World(float2 local)
