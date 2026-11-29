@@ -12,7 +12,7 @@ namespace Yaui
     public class YauiRawImage : YauiContent
     {
         [SerializeField] private Texture texture;
-        [SerializeField] private Color color = Color.white;
+        [SerializeField, ColorUsage(true, true)] private Color color = Color.white;
 
         /// <summary>The part of the texture drawn, in UVs within 0..1 (Y up). Textures do not repeat.</summary>
         [SerializeField] private Rect uvRect = new(0f, 0f, 1f, 1f);

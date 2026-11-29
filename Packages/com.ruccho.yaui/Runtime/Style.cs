@@ -239,7 +239,7 @@ namespace Yaui
     [Serializable]
     public struct BoxStyle
     {
-        public Color backgroundColor;
+        [ColorUsage(true, true)] public Color backgroundColor;
 
         /// <summary>x: top-left, y: top-right, z: bottom-right, w: bottom-left.</summary>
         public Vector4 cornerRadius;
@@ -247,10 +247,10 @@ namespace Yaui
         /// <summary>Also insets the content in the layout, like CSS.</summary>
         public float borderWidth;
 
-        public Color borderColor;
+        [ColorUsage(true, true)] public Color borderColor;
 
         /// <summary>No shadow when the alpha is zero.</summary>
-        public Color shadowColor;
+        [ColorUsage(true, true)] public Color shadowColor;
 
         public Vector2 shadowOffset;
 

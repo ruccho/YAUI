@@ -41,10 +41,10 @@ namespace Yaui
         /// </summary>
         [SerializeField] private float outlineWidth;
 
-        [SerializeField] private Color outlineColor = Color.black;
+        [SerializeField, ColorUsage(true, true)] private Color outlineColor = Color.black;
 
         /// <summary>A copy of the glyphs (and their outline) drawn below them. None without offset or blur.</summary>
-        [SerializeField] private Color shadowColor = new(0f, 0f, 0f, 0.5f);
+        [SerializeField, ColorUsage(true, true)] private Color shadowColor = new(0f, 0f, 0f, 0.5f);
 
         [SerializeField] private Vector2 shadowOffset;
 

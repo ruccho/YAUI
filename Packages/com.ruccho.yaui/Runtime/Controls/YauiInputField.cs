@@ -63,13 +63,13 @@ namespace Yaui
         [SerializeField] private TouchScreenKeyboardType keyboardType = TouchScreenKeyboardType.Default;
         [SerializeField] private bool readOnly;
         [SerializeField] private bool selectAllOnFocus = true;
-        [SerializeField] private Color caretColor = new(0.2f, 0.2f, 0.2f, 1f);
+        [SerializeField, ColorUsage(true, true)] private Color caretColor = new(0.2f, 0.2f, 0.2f, 1f);
         [SerializeField] private float caretWidth = 2f;
 
         /// <summary>Blinks per second, or 0 for a steady caret.</summary>
         [SerializeField] private float caretBlinkRate = 0.85f;
 
-        [SerializeField] private Color selectionColor = new(0.66f, 0.81f, 1f, 0.75f);
+        [SerializeField, ColorUsage(true, true)] private Color selectionColor = new(0.66f, 0.81f, 1f, 0.75f);
         [SerializeField] private InputEvent onValueChanged = new();
 
         /// <summary>Invoked when editing ends, for any reason.</summary>

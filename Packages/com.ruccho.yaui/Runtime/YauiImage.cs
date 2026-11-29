@@ -76,7 +76,7 @@ namespace Yaui
     public class YauiImage : YauiContent
     {
         [SerializeField] private Sprite sprite;
-        [SerializeField] private Color color = Color.white;
+        [SerializeField, ColorUsage(true, true)] private Color color = Color.white;
         [SerializeField] private ImageType type = ImageType.Simple;
 
         /// <summary>Sliced: canvas units per pixel of the sprite borders.</summary>
