@@ -984,6 +984,44 @@ namespace Yaui.Tests
         }
 
         [Test]
+        public void AspectRatioSizesTheBoxFromItsWidth()
+        {
+            var panel = CreatePanel();
+            var root = panel.GetComponent<YauiElement>();
+            var rootLayout = root.Layout;
+            rootLayout.alignItems = FlexAlign.FlexStart;
+            root.Layout = rootLayout;
+            var texture = TestTexture();
+            try
+            {
+                var image = Create<YauiImage>(root);
+                var layout = image.Element.Layout;
+                layout.width = 100f;
+                image.Element.Layout = layout;
+                image.Sprite = Sprite.Create(texture, new Rect(0f, 0f, 8f, 4f), Vector2.zero);
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(0f, image.Element.LayoutRect.height, 1e-3f, "Images have no aspect ratio by default.");
+
+                image.PreserveAspect = true;
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(50f, image.Element.LayoutRect.height, 1e-3f, "The box takes the ratio of the sprite.");
+
+                image.Sprite = Sprite.Create(texture, new Rect(0f, 0f, 4f, 8f), Vector2.zero);
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(200f, image.Element.LayoutRect.height, 1e-3f, "A new sprite changes the ratio.");
+
+                layout.aspectRatio = 1f;
+                image.Element.Layout = layout;
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(100f, image.Element.LayoutRect.height, 1e-3f, "The layout style overrides the sprite.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(texture);
+            }
+        }
+
+        [Test]
         public void ImageKeepsTheTrimmedMarginsOfItsSprite()
         {
             var panel = CreatePanel();

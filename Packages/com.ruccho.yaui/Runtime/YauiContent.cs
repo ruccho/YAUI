@@ -102,6 +102,12 @@ namespace Yaui
         protected virtual bool MeasuresContent => false;
 
         /// <summary>
+        /// Width divided by height that the box of the element takes while its layout style leaves the aspect ratio
+        /// auto, or 0 for none. Read on the main thread. Call <see cref="MarkAspectRatioDirty"/> when it changes.
+        /// </summary>
+        protected virtual float AspectRatio => 0f;
+
+        /// <summary>
         /// The size of the content (inside the padding and the border) within the given constraints. Called during
         /// the layout, on a worker thread, possibly several times with different constraints and concurrently with
         /// other elements: read only state captured in <see cref="OnPrepareMeasure"/>, and no Unity objects.
@@ -189,6 +195,12 @@ namespace Yaui
             YauiSystem.RequestUpdate();
         }
 
+        /// <summary><see cref="AspectRatio"/> changed: lays out the element again.</summary>
+        protected void MarkAspectRatioDirty()
+        {
+            if (IsRegistered) Element.MarkLayoutStyleDirty();
+        }
+
         /// <summary>Removes the content.</summary>
         protected void ClearContent()
         {
@@ -215,6 +227,7 @@ namespace Yaui
         internal bool HasVisibleContentInternal => HasVisibleContent;
         internal bool ContentIsMaskShapeInternal => ContentIsMaskShape;
         internal bool MeasuresContentInternal => MeasuresContent;
+        internal float AspectRatioInternal => AspectRatio;
 
         internal void NotifyRegistered()
         {

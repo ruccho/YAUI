@@ -79,6 +79,12 @@ namespace Yaui
         [SerializeField, ColorUsage(true, true)] private Color color = Color.white;
         [SerializeField] private ImageType type = ImageType.Simple;
 
+        /// <summary>
+        /// The box of the element takes the aspect ratio of the sprite while the layout style of the element leaves
+        /// the aspect ratio auto.
+        /// </summary>
+        [SerializeField] private bool preserveAspect;
+
         /// <summary>Sliced: canvas units per pixel of the sprite borders.</summary>
         [SerializeField] private float borderScale = 1f;
 
@@ -95,6 +101,7 @@ namespace Yaui
         [NonSerialized] private Sprite _boundSprite;
         [NonSerialized] private Sprite _overrideSprite;
         [NonSerialized] private YauiSpriteTexture _spriteTexture;
+        [NonSerialized] private float _reportedAspectRatio;
 
         // The primitives of the image, up to the nine cells of a sliced sprite.
         private static readonly YauiPrimitive[] Buffer = new YauiPrimitive[9];
@@ -131,6 +138,16 @@ namespace Yaui
             set
             {
                 color = value;
+                SyncImage();
+            }
+        }
+
+        public bool PreserveAspect
+        {
+            get => preserveAspect;
+            set
+            {
+                preserveAspect = value;
                 SyncImage();
             }
         }
@@ -200,6 +217,18 @@ namespace Yaui
 
         protected override bool ContentIsMaskShape => true;
 
+        protected override float AspectRatio
+        {
+            get
+            {
+                var active = ActiveSprite;
+                if (!preserveAspect || active == null) return 0f;
+
+                var size = active.rect.size;
+                return size.x > 0f && size.y > 0f ? size.x / size.y : 0f;
+            }
+        }
+
         protected override void OnValidate()
         {
             base.OnValidate();
@@ -222,6 +251,7 @@ namespace Yaui
             _spriteTexture.Release();
             _boundSprite = null;
             _spriteTexture = default;
+            _reportedAspectRatio = 0f;
         }
 
         protected override void OnLayoutApplied()
@@ -240,6 +270,13 @@ namespace Yaui
             if (!IsRegistered) return;
 
             SyncHittable();
+            var aspectRatio = AspectRatio;
+            if (aspectRatio != _reportedAspectRatio)
+            {
+                _reportedAspectRatio = aspectRatio;
+                MarkAspectRatioDirty();
+            }
+
             var active = ActiveSprite;
             if (active != _boundSprite || (active != null && !_spriteTexture.IsValid))
             {

@@ -152,6 +152,12 @@ namespace Yaui
         public Length maxWidth;
         public Length maxHeight;
 
+        /// <summary>
+        /// Width divided by height of the box (including the padding and the border). 0 is auto: the ratio of the
+        /// content, such as an image that preserves its aspect ratio, or none.
+        /// </summary>
+        public float aspectRatio;
+
         public Edges margin;
         public Edges padding;
 
@@ -178,6 +184,7 @@ namespace Yaui
             minHeight = Length.Auto,
             maxWidth = Length.Auto,
             maxHeight = Length.Auto,
+            aspectRatio = 0f,
             margin = Edges.Zero,
             padding = Edges.Zero,
             gap = Vector2.zero
@@ -192,6 +199,7 @@ namespace Yaui
                    height.Equals(other.height) && minWidth.Equals(other.minWidth) &&
                    minHeight.Equals(other.minHeight) &&
                    maxWidth.Equals(other.maxWidth) && maxHeight.Equals(other.maxHeight) &&
+                   aspectRatio.Equals(other.aspectRatio) &&
                    margin.Equals(other.margin) &&
                    padding.Equals(other.padding) && gap.Equals(other.gap);
         }

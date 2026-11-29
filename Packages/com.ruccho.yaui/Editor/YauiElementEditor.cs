@@ -107,6 +107,8 @@ namespace Yaui.Editor
             SizeRow("Min", Layout(nameof(LayoutStyle.minWidth)), Layout(nameof(LayoutStyle.minHeight)));
             SizeRow("Max", Layout(nameof(LayoutStyle.maxWidth)), Layout(nameof(LayoutStyle.maxHeight)));
             FlexRow();
+            EditorGUILayout.PropertyField(Layout(nameof(LayoutStyle.aspectRatio)),
+                new GUIContent("Aspect Ratio", "Width / height of the box. 0: auto (the ratio of the content, if any)"));
             EditorGUILayout.PropertyField(Layout(nameof(LayoutStyle.gap)));
 
             EditorGUILayout.Space(2f);

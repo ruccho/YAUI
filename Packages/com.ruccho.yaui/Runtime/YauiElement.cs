@@ -428,6 +428,8 @@ namespace Yaui
             if (NodeSlot <= 0) return;
 
             _contentMeasureDirty = true;
+            // The aspect ratio of the content applies while the layout style leaves it auto.
+            _styleDirty = true;
             _panel.MarkStructureDirty();
             _panel.MarkLayoutDirty(this);
             _panel.OrderDirty = true;
@@ -565,6 +567,15 @@ namespace Yaui
         #endregion
 
         #region Measurement
+
+        /// <summary>The layout style or the aspect ratio of the content changed: applies them at the next layout.</summary>
+        internal void MarkLayoutStyleDirty()
+        {
+            if (NodeSlot <= 0) return;
+
+            _styleDirty = true;
+            _panel.MarkLayoutDirty(this);
+        }
 
         /// <summary>The size of the content changed: measures it again at the next layout.</summary>
         internal void MarkMeasureDirty()
@@ -886,6 +897,11 @@ namespace Yaui
             y.MinHeight = ToYoga(layout.minHeight, YogaValue.Undefined);
             y.MaxWidth = ToYoga(layout.maxWidth, YogaValue.Undefined);
             y.MaxHeight = ToYoga(layout.maxHeight, YogaValue.Undefined);
+            y.AspectRatio = AspectRatioOf(layout.aspectRatio) is var ratio and > 0f
+                ? ratio
+                : _content != null
+                    ? AspectRatioOf(_content.AspectRatioInternal)
+                    : 0f;
             SetEdges(y, layout.margin, EdgeKind.Margin);
             SetEdges(y, layout.padding, EdgeKind.Padding);
             y.SetBorder(YogaEdge.All, box.borderWidth);
@@ -929,6 +945,12 @@ namespace Yaui
                         break;
                 }
             }
+        }
+
+        /// <summary>A positive finite ratio, or 0 for auto.</summary>
+        private static float AspectRatioOf(float ratio)
+        {
+            return ratio > 0f && float.IsFinite(ratio) ? ratio : 0f;
         }
 
         private static YogaValue ToYoga(Length length, YogaValue auto)
