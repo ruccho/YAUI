@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 17605390}
   - component: {fileID: 17605391}
+  - component: {fileID: 17605392}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -248,7 +249,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -267,6 +268,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &17605392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17605389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &31611311
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,6 +647,7 @@ GameObject:
   m_Component:
   - component: {fileID: 38466149}
   - component: {fileID: 38466150}
+  - component: {fileID: 38466151}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -664,7 +767,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -683,6 +786,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &38466151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38466148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &53571633
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,6 +1030,7 @@ GameObject:
   m_Component:
   - component: {fileID: 172364879}
   - component: {fileID: 172364880}
+  - component: {fileID: 172364881}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -945,7 +1150,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -964,6 +1169,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &172364881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172364878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &190838003
 GameObject:
   m_ObjectHideFlags: 0
@@ -1268,6 +1574,7 @@ GameObject:
   m_Component:
   - component: {fileID: 238722880}
   - component: {fileID: 238722881}
+  - component: {fileID: 238722882}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1387,7 +1694,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -1406,6 +1713,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &238722882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238722879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &286609062
 GameObject:
   m_ObjectHideFlags: 0
@@ -1549,6 +1957,7 @@ GameObject:
   m_Component:
   - component: {fileID: 312961367}
   - component: {fileID: 312961368}
+  - component: {fileID: 312961369}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1668,7 +2077,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -1687,6 +2096,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &312961369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312961366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &328878155
 GameObject:
   m_ObjectHideFlags: 0
@@ -2177,6 +2687,7 @@ GameObject:
   m_Component:
   - component: {fileID: 442871284}
   - component: {fileID: 442871285}
+  - component: {fileID: 442871286}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2296,7 +2807,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -2315,6 +2826,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &442871286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442871283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &481696799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,6 +3071,7 @@ GameObject:
   m_Component:
   - component: {fileID: 493635721}
   - component: {fileID: 493635722}
+  - component: {fileID: 493635723}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2578,7 +3191,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -2597,6 +3210,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &493635723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493635720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &556188207
 GameObject:
   m_ObjectHideFlags: 0
@@ -2891,6 +3605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 566696825}
   - component: {fileID: 566696826}
+  - component: {fileID: 566696827}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -2925,6 +3640,122 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53652200946965b49b198e429aa44b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Yaui::Yaui.YauiText
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: -1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
+  text: 
+  font: {fileID: 0}
+  fontSize: 30
+  color: {r: 0.12, g: 0.12, b: 0.16, a: 1}
+  align: 0
+  verticalAlign: 0
+  wordWrap: 0
+  richText: 0
+  spriteAsset: {fileID: 0}
+  overflow: 0
+  outlineWidth: 0
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
+  shadowOffset: {x: 0, y: 0}
+  shadowBlur: 0
+--- !u!114 &566696827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566696824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
   layout:
     position: 0
     inset:
@@ -3014,21 +3845,6 @@ MonoBehaviour:
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
-  text: 
-  font: {fileID: 0}
-  fontSize: 30
-  color: {r: 0.12, g: 0.12, b: 0.16, a: 1}
-  align: 0
-  verticalAlign: 0
-  wordWrap: 0
-  richText: 0
-  spriteAsset: {fileID: 0}
-  overflow: 0
-  outlineWidth: 0
-  outlineColor: {r: 0, g: 0, b: 0, a: 1}
-  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
-  shadowOffset: {x: 0, y: 0}
-  shadowBlur: 0
 --- !u!1 &595677492
 GameObject:
   m_ObjectHideFlags: 0
@@ -3341,7 +4157,7 @@ MonoBehaviour:
     left: {fileID: 0}
     right: {fileID: 0}
   textComponent: {fileID: 1044648894}
-  placeholder: {fileID: 667010009}
+  placeholder: {fileID: 667010010}
   text: 
   characterLimit: 40
   lineType: 0
@@ -3755,6 +4571,7 @@ GameObject:
   m_Component:
   - component: {fileID: 639477719}
   - component: {fileID: 639477720}
+  - component: {fileID: 639477721}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3874,7 +4691,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -3893,6 +4710,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &639477721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639477718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &667010007
 GameObject:
   m_ObjectHideFlags: 0
@@ -3903,6 +4821,7 @@ GameObject:
   m_Component:
   - component: {fileID: 667010008}
   - component: {fileID: 667010009}
+  - component: {fileID: 667010010}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -3937,6 +4856,122 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53652200946965b49b198e429aa44b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Yaui::Yaui.YauiText
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: -1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
+  text: Your name
+  font: {fileID: 0}
+  fontSize: 30
+  color: {r: 0.55, g: 0.56, b: 0.6, a: 1}
+  align: 0
+  verticalAlign: 0
+  wordWrap: 1
+  richText: 1
+  spriteAsset: {fileID: 0}
+  overflow: 0
+  outlineWidth: 0
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
+  shadowOffset: {x: 0, y: 0}
+  shadowBlur: 0
+--- !u!114 &667010010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 667010007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
   layout:
     position: 1
     inset:
@@ -4026,21 +5061,6 @@ MonoBehaviour:
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
-  text: Your name
-  font: {fileID: 0}
-  fontSize: 30
-  color: {r: 0.55, g: 0.56, b: 0.6, a: 1}
-  align: 0
-  verticalAlign: 0
-  wordWrap: 1
-  richText: 1
-  spriteAsset: {fileID: 0}
-  overflow: 0
-  outlineWidth: 0
-  outlineColor: {r: 0, g: 0, b: 0, a: 1}
-  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
-  shadowOffset: {x: 0, y: 0}
-  shadowBlur: 0
 --- !u!1 &695118959
 GameObject:
   m_ObjectHideFlags: 0
@@ -4318,6 +5338,7 @@ GameObject:
   m_Component:
   - component: {fileID: 743699663}
   - component: {fileID: 743699664}
+  - component: {fileID: 743699665}
   m_Layer: 0
   m_Name: Caption
   m_TagString: Untagged
@@ -4437,7 +5458,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -4456,6 +5477,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &743699665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743699662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &760798010
 GameObject:
   m_ObjectHideFlags: 0
@@ -4466,6 +5588,7 @@ GameObject:
   m_Component:
   - component: {fileID: 760798011}
   - component: {fileID: 760798012}
+  - component: {fileID: 760798013}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -4585,7 +5708,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -4604,6 +5727,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &760798013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760798010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &775814805
 GameObject:
   m_ObjectHideFlags: 0
@@ -4614,6 +5838,7 @@ GameObject:
   m_Component:
   - component: {fileID: 775814806}
   - component: {fileID: 775814807}
+  - component: {fileID: 775814808}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -4733,7 +5958,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -4752,6 +5977,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &775814808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775814805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &814203700
 GameObject:
   m_ObjectHideFlags: 0
@@ -5057,6 +6383,7 @@ GameObject:
   m_Component:
   - component: {fileID: 836409373}
   - component: {fileID: 836409374}
+  - component: {fileID: 836409375}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -5176,7 +6503,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -5195,6 +6522,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &836409375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836409372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &837514303
 GameObject:
   m_ObjectHideFlags: 0
@@ -5340,6 +6768,7 @@ GameObject:
   m_Component:
   - component: {fileID: 866883240}
   - component: {fileID: 866883241}
+  - component: {fileID: 866883242}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -5459,7 +6888,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -5478,6 +6907,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &866883242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866883239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &877369889
 GameObject:
   m_ObjectHideFlags: 0
@@ -5755,6 +7285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 941200059}
   - component: {fileID: 941200060}
+  - component: {fileID: 941200061}
   m_Layer: 0
   m_Name: Value
   m_TagString: Untagged
@@ -5874,7 +7405,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -5893,6 +7424,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &941200061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941200058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &941865461
 GameObject:
   m_ObjectHideFlags: 0
@@ -6172,6 +7804,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1044648893}
   - component: {fileID: 1044648894}
+  - component: {fileID: 1044648895}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -6206,6 +7839,122 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53652200946965b49b198e429aa44b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Yaui::Yaui.YauiText
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: -1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
+  text: 
+  font: {fileID: 0}
+  fontSize: 30
+  color: {r: 0.12, g: 0.12, b: 0.16, a: 1}
+  align: 0
+  verticalAlign: 0
+  wordWrap: 0
+  richText: 0
+  spriteAsset: {fileID: 0}
+  overflow: 0
+  outlineWidth: 0
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
+  shadowOffset: {x: 0, y: 0}
+  shadowBlur: 0
+--- !u!114 &1044648895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1044648892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
   layout:
     position: 0
     inset:
@@ -6295,21 +8044,6 @@ MonoBehaviour:
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
-  text: 
-  font: {fileID: 0}
-  fontSize: 30
-  color: {r: 0.12, g: 0.12, b: 0.16, a: 1}
-  align: 0
-  verticalAlign: 0
-  wordWrap: 0
-  richText: 0
-  spriteAsset: {fileID: 0}
-  overflow: 0
-  outlineWidth: 0
-  outlineColor: {r: 0, g: 0, b: 0, a: 1}
-  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
-  shadowOffset: {x: 0, y: 0}
-  shadowBlur: 0
 --- !u!1 &1046794271
 GameObject:
   m_ObjectHideFlags: 0
@@ -6454,6 +8188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1053212194}
   - component: {fileID: 1053212195}
+  - component: {fileID: 1053212196}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6573,7 +8308,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -6592,6 +8327,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1053212196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053212193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1057836950
 GameObject:
   m_ObjectHideFlags: 0
@@ -6602,6 +8438,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1057836951}
   - component: {fileID: 1057836952}
+  - component: {fileID: 1057836953}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6721,7 +8558,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -6740,6 +8577,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1057836953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057836950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1060107889
 GameObject:
   m_ObjectHideFlags: 0
@@ -6750,6 +8688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1060107890}
   - component: {fileID: 1060107891}
+  - component: {fileID: 1060107892}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6869,7 +8808,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -6888,6 +8827,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1060107892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060107889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1065891394
 GameObject:
   m_ObjectHideFlags: 0
@@ -6898,6 +8938,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1065891395}
   - component: {fileID: 1065891396}
+  - component: {fileID: 1065891397}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7017,7 +9058,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -7036,6 +9077,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1065891397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065891394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1085070990
 GameObject:
   m_ObjectHideFlags: 0
@@ -7109,6 +9251,8 @@ MonoBehaviour:
   match: 0.5
   worldScale: 0.001
   eventCamera: {fileID: 0}
+  worldCamera: {fileID: 0}
+  injectionPoint: {fileID: 0}
 --- !u!114 &1085070994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7371,6 +9515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1118347328}
   - component: {fileID: 1118347329}
+  - component: {fileID: 1118347330}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7490,7 +9635,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -7509,6 +9654,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1118347330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118347327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1122629013
 GameObject:
   m_ObjectHideFlags: 0
@@ -7796,6 +10042,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1228576657}
   - component: {fileID: 1228576658}
+  - component: {fileID: 1228576659}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7915,7 +10162,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -7934,6 +10181,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1228576659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228576656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1264743320
 GameObject:
   m_ObjectHideFlags: 0
@@ -8855,6 +11203,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1356461947}
   - component: {fileID: 1356461948}
+  - component: {fileID: 1356461949}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -8974,7 +11323,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -8993,6 +11342,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1356461949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1356461946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1358555374
 GameObject:
   m_ObjectHideFlags: 0
@@ -9320,6 +11770,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1378027812}
   - component: {fileID: 1378027813}
+  - component: {fileID: 1378027814}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -9439,7 +11890,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -9458,6 +11909,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1378027814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378027811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1382768226
 GameObject:
   m_ObjectHideFlags: 0
@@ -9468,6 +12020,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1382768227}
   - component: {fileID: 1382768228}
+  - component: {fileID: 1382768229}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -9587,7 +12140,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -9606,6 +12159,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1382768229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382768226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1400124412
 GameObject:
   m_ObjectHideFlags: 0
@@ -9616,6 +12270,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1400124413}
   - component: {fileID: 1400124414}
+  - component: {fileID: 1400124415}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -9735,7 +12390,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -9754,6 +12409,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1400124415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400124412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1404788571
 GameObject:
   m_ObjectHideFlags: 0
@@ -9898,6 +12654,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1405091365}
   - component: {fileID: 1405091366}
+  - component: {fileID: 1405091367}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -10017,7 +12774,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -10036,6 +12793,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1405091367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405091364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1419977610
 GameObject:
   m_ObjectHideFlags: 0
@@ -10046,6 +12904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1419977611}
   - component: {fileID: 1419977612}
+  - component: {fileID: 1419977613}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -10165,7 +13024,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -10184,6 +13043,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1419977613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419977610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1429251987
 GameObject:
   m_ObjectHideFlags: 0
@@ -10540,6 +13500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1503793753}
   - component: {fileID: 1503793754}
+  - component: {fileID: 1503793755}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -10659,7 +13620,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -10678,6 +13639,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1503793755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503793752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1506756270
 GameObject:
   m_ObjectHideFlags: 0
@@ -11091,6 +14153,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1557911548}
   - component: {fileID: 1557911549}
+  - component: {fileID: 1557911550}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -11125,6 +14188,122 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53652200946965b49b198e429aa44b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Yaui::Yaui.YauiText
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: -1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
+  text: Notes (several lines)
+  font: {fileID: 0}
+  fontSize: 30
+  color: {r: 0.55, g: 0.56, b: 0.6, a: 1}
+  align: 0
+  verticalAlign: 0
+  wordWrap: 1
+  richText: 1
+  spriteAsset: {fileID: 0}
+  overflow: 0
+  outlineWidth: 0
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
+  shadowOffset: {x: 0, y: 0}
+  shadowBlur: 0
+--- !u!114 &1557911550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557911547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
   layout:
     position: 1
     inset:
@@ -11214,21 +14393,6 @@ MonoBehaviour:
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
-  text: Notes (several lines)
-  font: {fileID: 0}
-  fontSize: 30
-  color: {r: 0.55, g: 0.56, b: 0.6, a: 1}
-  align: 0
-  verticalAlign: 0
-  wordWrap: 1
-  richText: 1
-  spriteAsset: {fileID: 0}
-  overflow: 0
-  outlineWidth: 0
-  outlineColor: {r: 0, g: 0, b: 0, a: 1}
-  shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
-  shadowOffset: {x: 0, y: 0}
-  shadowBlur: 0
 --- !u!1 &1574789389
 GameObject:
   m_ObjectHideFlags: 0
@@ -11440,7 +14604,7 @@ MonoBehaviour:
     left: {fileID: 0}
     right: {fileID: 0}
   textComponent: {fileID: 566696826}
-  placeholder: {fileID: 1557911549}
+  placeholder: {fileID: 1557911550}
   text: 
   characterLimit: 0
   lineType: 2
@@ -11572,6 +14736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1617892465}
   - component: {fileID: 1617892466}
+  - component: {fileID: 1617892467}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -11691,7 +14856,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -11710,6 +14875,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1617892467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617892464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1628323599
 GameObject:
   m_ObjectHideFlags: 0
@@ -11854,6 +15120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1650462164}
   - component: {fileID: 1650462165}
+  - component: {fileID: 1650462166}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -11973,7 +15240,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -11992,6 +15259,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1650462166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650462163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1653918566
 GameObject:
   m_ObjectHideFlags: 0
@@ -12270,6 +15638,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1679637496}
   - component: {fileID: 1679637497}
+  - component: {fileID: 1679637498}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -12389,7 +15758,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -12408,6 +15777,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1679637498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679637495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1715089765
 GameObject:
   m_ObjectHideFlags: 0
@@ -12685,6 +16155,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1737120906}
   - component: {fileID: 1737120907}
+  - component: {fileID: 1737120908}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -12804,7 +16275,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -12823,6 +16294,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1737120908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737120905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1737936551
 GameObject:
   m_ObjectHideFlags: 0
@@ -13020,6 +16592,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1794684879}
   - component: {fileID: 1794684880}
+  - component: {fileID: 1794684881}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -13139,7 +16712,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -13158,6 +16731,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1794684881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794684878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1837380741
 GameObject:
   m_ObjectHideFlags: 0
@@ -13302,6 +16976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1841883292}
   - component: {fileID: 1841883293}
+  - component: {fileID: 1841883294}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -13421,7 +17096,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -13440,6 +17115,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1841883294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841883291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1856318095
 GameObject:
   m_ObjectHideFlags: 0
@@ -13718,6 +17494,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1945974660}
   - component: {fileID: 1945974661}
+  - component: {fileID: 1945974662}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -13837,7 +17614,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -13856,6 +17633,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1945974662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1945974659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1953867627
 GameObject:
   m_ObjectHideFlags: 0
@@ -13866,6 +17744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1953867628}
   - component: {fileID: 1953867629}
+  - component: {fileID: 1953867630}
   m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
@@ -13985,7 +17864,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -14004,6 +17883,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1953867630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1953867627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1964063340
 GameObject:
   m_ObjectHideFlags: 0
@@ -14148,6 +18128,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1968837519}
   - component: {fileID: 1968837520}
+  - component: {fileID: 1968837521}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -14267,7 +18248,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -14286,6 +18267,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1968837521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968837518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1972343794
 GameObject:
   m_ObjectHideFlags: 0
@@ -14430,6 +18512,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1987149760}
   - component: {fileID: 1987149761}
+  - component: {fileID: 1987149762}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -14549,7 +18632,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -14568,6 +18651,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &1987149762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987149759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &1996760567
 GameObject:
   m_ObjectHideFlags: 0
@@ -14980,6 +19164,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2036871642}
   - component: {fileID: 2036871643}
+  - component: {fileID: 2036871644}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -15099,7 +19284,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -15118,6 +19303,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &2036871644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036871641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &2049524126
 GameObject:
   m_ObjectHideFlags: 0
@@ -15128,6 +19414,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2049524128}
   - component: {fileID: 2049524127}
+  - component: {fileID: 2049524129}
   m_Layer: 0
   m_Name: Status
   m_TagString: Untagged
@@ -15232,7 +19519,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -15266,6 +19553,107 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1122629014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2049524129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049524126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &2054537485
 GameObject:
   m_ObjectHideFlags: 0
@@ -15940,6 +20328,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2094263988}
   - component: {fileID: 2094263989}
+  - component: {fileID: 2094263990}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -16059,7 +20448,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -16078,6 +20467,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &2094263990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094263987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1 &2119690251
 GameObject:
   m_ObjectHideFlags: 0
@@ -16539,6 +21029,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2145840563}
   - component: {fileID: 2145840564}
+  - component: {fileID: 2145840565}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -16658,7 +21149,7 @@ MonoBehaviour:
     rotation: 0
     scale: {x: 1, y: 1}
     pivot: {x: 0.5, y: 0.5}
-  opacity: 1
+  opacity: -1
   clipChildren: 0
   raycastTarget: 1
   material: {fileID: 0}
@@ -16677,6 +21168,107 @@ MonoBehaviour:
   shadowColor: {r: 0, g: 0, b: 0, a: 0.5}
   shadowOffset: {x: 0, y: 0}
   shadowBlur: 0
+--- !u!114 &2145840565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145840562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a9e5e42ee8d464d8c410903a94149b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Yaui::Yaui.YauiElement
+  layout:
+    position: 0
+    inset:
+      left:
+        value: 0
+        unit: 0
+      top:
+        value: 0
+        unit: 0
+      right:
+        value: 0
+        unit: 0
+      bottom:
+        value: 0
+        unit: 0
+    direction: 0
+    wrap: 0
+    justifyContent: 1
+    alignItems: 4
+    alignSelf: 0
+    alignContent: 1
+    grow: 0
+    shrink: 1
+    basis:
+      value: 0
+      unit: 0
+    width:
+      value: 0
+      unit: 0
+    height:
+      value: 0
+      unit: 0
+    minWidth:
+      value: 0
+      unit: 0
+    minHeight:
+      value: 0
+      unit: 0
+    maxWidth:
+      value: 0
+      unit: 0
+    maxHeight:
+      value: 0
+      unit: 0
+    margin:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    padding:
+      left:
+        value: 0
+        unit: 1
+      top:
+        value: 0
+        unit: 1
+      right:
+        value: 0
+        unit: 1
+      bottom:
+        value: 0
+        unit: 1
+    gap: {x: 0, y: 0}
+  box:
+    backgroundColor: {r: 0, g: 0, b: 0, a: 0}
+    cornerRadius: {x: 0, y: 0, z: 0, w: 0}
+    borderWidth: 0
+    borderColor: {r: 0, g: 0, b: 0, a: 1}
+    shadowColor: {r: 0, g: 0, b: 0, a: 0}
+    shadowOffset: {x: 0, y: 0}
+    shadowBlur: 0
+    shadowSpread: 0
+  renderTransform:
+    translate: {x: 0, y: 0}
+    rotation: 0
+    scale: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+  opacity: 1
+  clipChildren: 0
+  raycastTarget: 1
+  material: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

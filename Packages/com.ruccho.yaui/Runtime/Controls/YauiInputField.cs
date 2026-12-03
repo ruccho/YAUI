@@ -63,13 +63,13 @@ namespace Yaui
         [SerializeField] private TouchScreenKeyboardType keyboardType = TouchScreenKeyboardType.Default;
         [SerializeField] private bool readOnly;
         [SerializeField] private bool selectAllOnFocus = true;
-        [SerializeField] private Color caretColor = new(0.2f, 0.2f, 0.2f, 1f);
+        [SerializeField, ColorUsage(true, true)] private Color caretColor = new(0.2f, 0.2f, 0.2f, 1f);
         [SerializeField] private float caretWidth = 2f;
 
         /// <summary>Blinks per second, or 0 for a steady caret.</summary>
         [SerializeField] private float caretBlinkRate = 0.85f;
 
-        [SerializeField] private Color selectionColor = new(0.66f, 0.81f, 1f, 0.75f);
+        [SerializeField, ColorUsage(true, true)] private Color selectionColor = new(0.66f, 0.81f, 1f, 0.75f);
         [SerializeField] private InputEvent onValueChanged = new();
 
         /// <summary>Invoked when editing ends, for any reason.</summary>
@@ -769,7 +769,7 @@ namespace Yaui
 
             textComponent.GetCaret(index, out var top, out var height);
             var below = textComponent.IndexAt(new Vector2(top.x, top.y + height + 1f));
-            return below <= index && top.y + height >= textComponent.LayoutRect.height - 0.5f ? text.Length : below;
+            return below <= index && top.y + height >= textComponent.Element.LayoutRect.height - 0.5f ? text.Length : below;
         }
 
         private void SelectWordAt(int index)
@@ -792,7 +792,7 @@ namespace Yaui
         private bool TryIndexAt(Vector2 screenPosition, out int index)
         {
             index = 0;
-            if (!CanQuery || !textComponent.ScreenToLocal(screenPosition, out var local)) return false;
+            if (!CanQuery || !textComponent.Element.ScreenToLocal(screenPosition, out var local)) return false;
 
             index = Mathf.Clamp(textComponent.IndexAt(local), 0, text.Length);
             return true;
@@ -918,7 +918,7 @@ namespace Yaui
         }
 
         /// <summary>The text area: the text's parent, where the caret and the selection are.</summary>
-        private YauiElement Area => textComponent != null ? Track.ParentOf(textComponent) : null;
+        private YauiElement Area => textComponent != null ? Track.ParentOf(textComponent.Element) : null;
 
         /// <summary>
         /// Places the caret and the selection from the last generation of the text, and scrolls the text to keep
@@ -937,7 +937,7 @@ namespace Yaui
             if (textComponent.RenderedLength != DisplayText().Length) return;
 
             EnsureVisuals(area);
-            var textOffset = textComponent.LayoutRect.position;
+            var textOffset = textComponent.Element.LayoutRect.position;
             var bounds = area.ContentBox;
 
             // Scrolls so that the caret is inside the area, and not further than the text needs: the text's box
@@ -945,7 +945,7 @@ namespace Yaui
             textComponent.GetCaret(DisplayCaret, out var top, out var height);
             var caretPosition = textOffset + top;
             textComponent.GetCaret(DisplayText().Length, out var endTop, out var endHeight);
-            var extent = Vector2.Max(textComponent.LayoutRect.size,
+            var extent = Vector2.Max(textComponent.Element.LayoutRect.size,
                 new Vector2(endTop.x + caretWidth, endTop.y + endHeight));
             for (var axis = 0; axis < 2; axis++)
             {
@@ -966,7 +966,7 @@ namespace Yaui
                 _scroll[axis] = Mathf.Clamp(_scroll[axis], 0f, Mathf.Max(textOffset[axis] + extent[axis] - max, 0f));
             }
 
-            if (textComponent.Translate != -_scroll) textComponent.Translate = -_scroll;
+            if (textComponent.Element.Translate != -_scroll) textComponent.Element.Translate = -_scroll;
 
             // The visuals are absolutely positioned at the area's padding box; they move and scale by their
             // render transforms, so that they never lay out again.
@@ -988,7 +988,7 @@ namespace Yaui
             UpdateBlink();
 
             // The IME's candidate window follows the bottom of the caret. The text's transform already scrolls it.
-            if (textComponent.LocalToScreen(top + new Vector2(0f, height), out var screen)) Ime.SetCursor(this, screen);
+            if (textComponent.Element.LocalToScreen(top + new Vector2(0f, height), out var screen)) Ime.SetCursor(this, screen);
         }
 
         private static void Place(YauiElement element, Vector2 position, Vector2 size)

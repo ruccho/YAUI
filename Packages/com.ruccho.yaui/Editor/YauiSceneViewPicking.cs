@@ -8,8 +8,9 @@ using Yaui.Core;
 namespace Yaui.Editor
 {
     /// <summary>
-    /// Selects elements by clicking them in the Scene view. Overlay panels are placed like uGUI's overlay canvases
-    /// (<see cref="YauiPanel.SceneViewCanvasToWorld"/>), world space panels where they are.
+    /// Selects elements by clicking them in the Scene view. Overlay and camera panels are placed like uGUI's overlay
+    /// canvases (<see cref="YauiPanel.SceneViewCanvasToWorld"/>), world space panels where they are. Elements that are
+    /// hidden or not pickable in the Scene view (the toggles of the Hierarchy) are skipped.
     /// </summary>
     [InitializeOnLoad]
     internal static class YauiSceneViewPicking
@@ -48,7 +49,9 @@ namespace Yaui.Editor
                 {
                     var go = element.gameObject;
                     if ((ignore != null && Array.IndexOf(ignore, go) >= 0) ||
-                        (filter != null && Array.IndexOf(filter, go) < 0))
+                        (filter != null && Array.IndexOf(filter, go) < 0) ||
+                        SceneVisibilityManager.instance.IsHidden(go) ||
+                        SceneVisibilityManager.instance.IsPickingDisabled(go))
                         continue;
 
                     best = go;

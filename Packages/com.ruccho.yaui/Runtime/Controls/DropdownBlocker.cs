@@ -7,7 +7,7 @@ namespace Yaui
     /// Covers the panel behind an open dropdown list: it draws nothing, but receives the presses outside the
     /// list, which close it.
     /// </summary>
-    internal sealed class DropdownBlocker : YauiElement, IPointerClickHandler
+    internal sealed class DropdownBlocker : YauiContent, IPointerClickHandler
     {
         [NonSerialized] public YauiDropdown Dropdown;
 

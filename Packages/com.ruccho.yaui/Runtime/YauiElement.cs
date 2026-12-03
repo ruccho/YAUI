@@ -12,7 +12,8 @@ namespace Yaui
     /// <summary>
     /// A node of the UI: a flex layout box with a background, border and shadow, that can be transformed.
     /// The GameObject's Transform is ignored except for the hierarchy; its children with a <see cref="YauiElement"/>
-    /// are laid out inside this box and drawn on top of it in sibling order.
+    /// are laid out inside this box and drawn on top of it in sibling order. What the element draws besides its box
+    /// (an image, a text) is a <see cref="YauiContent"/> on the same GameObject.
     /// </summary>
     /// <remarks>
     /// Setters write to the shared stores directly. Direct writes to the serialized fields by Animator
@@ -22,7 +23,7 @@ namespace Yaui
     [ExecuteAlways]
     [DisallowMultipleComponent]
     [AddComponentMenu("YAUI/Element")]
-    public class YauiElement : MonoBehaviour
+    public sealed class YauiElement : MonoBehaviour
     {
         [SerializeField] private LayoutStyle layout = LayoutStyle.Default;
         [SerializeField] private BoxStyle box = BoxStyle.Default;
@@ -59,6 +60,10 @@ namespace Yaui
         [NonSerialized] private int _clipSlot;
         [NonSerialized] private YauiMask _mask;
         [NonSerialized] private YauiCustomDraw _customDraw;
+        [NonSerialized] private YauiContent _content;
+
+        // The content whose measure function the Yoga node has.
+        [NonSerialized] private YauiContent _measuredBy;
         [NonSerialized] private bool _boxDrawn;
         [NonSerialized] private LayoutStyle _appliedLayout;
         [NonSerialized] private float _appliedBorderWidth;
@@ -71,7 +76,6 @@ namespace Yaui
         [NonSerialized] private int _contentCapacity;
         [NonSerialized] private int _contentCount;
 
-        [NonSerialized] private YogaMeasureFunc _contentMeasure;
         [NonSerialized] private bool _contentMeasureDirty;
 
         /// <summary>Child elements in sibling order, read from the Transform when <see cref="ChildrenDirty"/>.</summary>
@@ -92,21 +96,18 @@ namespace Yaui
 
         internal YogaNode Yoga => _yoga.IsNull ? _yoga = Pools.RentNode() : _yoga;
 
-        private protected PanelState Panel => _panel;
-
         /// <summary>The state of the panel the element is registered to, or null.</summary>
         internal PanelState PanelState => NodeSlot > 0 ? _panel : null;
 
         /// <summary>
-        /// Whether child elements are laid out and drawn. Elements that measure their content
-        /// (<see cref="MeasuresContent"/>) never have children.
+        /// Whether child elements are laid out and drawn: unless the content does not accept them, or measures the
+        /// element.
         /// </summary>
-        protected virtual bool AcceptsChildren => true;
+        internal bool LaysOutChildren =>
+            _content == null || (_content.AcceptsChildrenInternal && !_content.MeasuresContentInternal);
 
-        internal bool LaysOutChildren => AcceptsChildren && !MeasuresContent;
-
-        /// <summary>Whether the element is in an enabled panel: it has its slots, and content can be written.</summary>
-        protected bool IsRegistered => NodeSlot > 0;
+        /// <summary>The content drawn by this element (an image, a text), if enabled.</summary>
+        public YauiContent Content => _content;
 
         internal bool IsRegisteredTo(PanelState state)
         {
@@ -283,17 +284,17 @@ namespace Yaui
 
         #region Unity messages
 
-        protected virtual void OnEnable()
+        private void OnEnable()
         {
             Register();
         }
 
-        protected virtual void OnDisable()
+        private void OnDisable()
         {
             Unregister();
         }
 
-        protected virtual void OnDestroy()
+        private void OnDestroy()
         {
             // The node may still be in the tree of a layout in flight; it is recycled at the next submission.
             if (!_yoga.IsNull && YauiSystem.IsInitialized) Pools.ReleaseNode(_yoga);
@@ -301,7 +302,7 @@ namespace Yaui
             _yoga = YogaNode.Null;
         }
 
-        protected virtual void OnTransformParentChanged()
+        private void OnTransformParentChanged()
         {
             if (NodeSlot > 0)
             {
@@ -310,7 +311,7 @@ namespace Yaui
             }
         }
 
-        protected virtual void OnTransformChildrenChanged()
+        private void OnTransformChildrenChanged()
         {
             ChildrenDirty = true;
             _panel?.MarkStructureDirty();
@@ -339,7 +340,7 @@ namespace Yaui
                 parentElement.ChildrenDirty = true;
         }
 
-        protected virtual void OnValidate()
+        private void OnValidate()
         {
             if (NodeSlot > 0)
             {
@@ -349,7 +350,7 @@ namespace Yaui
         }
 
         // Called by Unity after an Animator wrote serialized fields directly.
-        protected virtual void OnDidApplyAnimationProperties()
+        private void OnDidApplyAnimationProperties()
         {
             SyncAll();
         }
@@ -370,17 +371,13 @@ namespace Yaui
             MarkParentChildrenDirty();
             _panel.MarkStructureDirty();
             SyncAll();
-            OnRegistered();
+            _content?.NotifyRegistered();
         }
 
-        /// <summary>
-        /// Whether the element draws content besides its box: it is then hittable. Call <see cref="SyncHittable"/>
-        /// when the value changes.
-        /// </summary>
-        protected virtual bool HasVisibleContent => false;
+        private bool HasVisibleContent => _content != null && _content.HasVisibleContentInternal;
 
         /// <summary>Updates whether the box receives hits, after the box, the content or the flag changed.</summary>
-        protected void SyncHittable()
+        internal void SyncHittable()
         {
             if (NodeSlot <= 0) return;
 
@@ -393,25 +390,51 @@ namespace Yaui
             }
         }
 
-        /// <summary>Called after the box style was written (e.g. content that uses its corner radii).</summary>
-        protected virtual void OnBoxChanged()
+        internal void AttachContent(YauiContent content)
         {
+            if (_content == content) return;
+
+            if (_content != null)
+            {
+                Debug.LogWarning("[YAUI] An element draws one YauiContent; the last enabled one is used.", this);
+                DetachContent(_content);
+            }
+
+            _content = content;
+            OnContentChanged();
+            if (NodeSlot > 0) content.NotifyRegistered();
+        }
+
+        internal void DetachContent(YauiContent content)
+        {
+            if (_content != content) return;
+
+            if (NodeSlot > 0)
+            {
+                content.NotifyUnregistering();
+                ResizeContent(0);
+            }
+
+            _content = null;
+            OnContentChanged();
         }
 
         /// <summary>
-        /// Called after the element got its slots in a panel (when enabled, or moved to another panel): write the
-        /// content here. Content written before is gone.
+        /// The content was added or removed: whether the children are laid out, the measure function, the mask shape
+        /// and the hits change.
         /// </summary>
-        protected virtual void OnRegistered()
+        private void OnContentChanged()
         {
-        }
+            if (NodeSlot <= 0) return;
 
-        /// <summary>
-        /// Called before the element releases its slots, including its content. The stores may already be shut down
-        /// (domain reload).
-        /// </summary>
-        protected virtual void OnUnregistering()
-        {
+            _contentMeasureDirty = true;
+            // The aspect ratio of the content applies while the layout style leaves it auto.
+            _styleDirty = true;
+            _panel.MarkStructureDirty();
+            _panel.MarkLayoutDirty(this);
+            _panel.OrderDirty = true;
+            SyncHittable();
+            YauiSystem.RequestUpdate();
         }
 
         /// <summary>The mask on this element, if enabled.</summary>
@@ -475,7 +498,7 @@ namespace Yaui
         /// <summary>Main thread: appends the primitives that form the shape of this element's mask.</summary>
         internal void AppendMaskShape(NativeList<uint> order)
         {
-            if (ContentIsMaskShape && _contentCapacity > 0)
+            if (_content != null && _content.ContentIsMaskShapeInternal && _contentCapacity > 0)
                 AppendContent(order);
             else if (_boxSlot > 0) order.Add((uint)_boxSlot);
         }
@@ -488,44 +511,8 @@ namespace Yaui
 
         #region Content
 
-        /// <summary>
-        /// Whether a <see cref="YauiMask"/> on this element takes the shape of the content (the alpha of its images)
-        /// instead of the box's, while there is content.
-        /// </summary>
-        protected virtual bool ContentIsMaskShape => false;
-
         /// <summary>The number of content primitives.</summary>
-        protected int ContentCount => _contentCount;
-
-        /// <summary>
-        /// Replaces the content: primitives drawn on top of the box and under the children, in the order given.
-        /// They follow the element's transform, opacity, tint and clips. Does nothing unless
-        /// <see cref="IsRegistered"/>; write the content in <see cref="OnRegistered"/>.
-        /// </summary>
-        protected void SetContent(ReadOnlySpan<YauiPrimitive> primitives)
-        {
-            if (NodeSlot <= 0) return;
-
-            ResizeContent(primitives.Length);
-            for (var i = 0; i < primitives.Length; i++) WriteContent(i, primitives[i].Data);
-        }
-
-        /// <summary>Replaces one content primitive, below <see cref="ContentCount"/>.</summary>
-        protected void SetContent(int index, in YauiPrimitive primitive)
-        {
-            if (NodeSlot <= 0) return;
-
-            if ((uint)index >= (uint)_contentCount) throw new ArgumentOutOfRangeException(nameof(index));
-
-            WriteContent(index, primitive.Data);
-            YauiSystem.RequestUpdate();
-        }
-
-        /// <summary>Removes the content.</summary>
-        protected void ClearContent()
-        {
-            if (NodeSlot > 0) ResizeContent(0);
-        }
+        internal int ContentCount => _contentCount;
 
         /// <summary>
         /// Sets the number of content primitives. Primitives below the count keep their values unless the block
@@ -581,54 +568,22 @@ namespace Yaui
 
         #region Measurement
 
-        /// <summary>
-        /// Whether the size of the element comes from <see cref="MeasureContent"/>, like a text. Such an element has
-        /// no children. Must not change while the element is enabled.
-        /// </summary>
-        protected virtual bool MeasuresContent => false;
-
-        /// <summary>
-        /// The size of the content (inside the padding and the border) within the given constraints. Called during
-        /// the layout, on a worker thread, possibly several times with different constraints and concurrently with
-        /// other elements: read only state captured in <see cref="OnPrepareMeasure"/>, and no Unity objects.
-        /// </summary>
-        protected virtual Vector2 MeasureContent(float width, YauiMeasureMode widthMode, float height,
-            YauiMeasureMode heightMode)
+        /// <summary>The layout style or the aspect ratio of the content changed: applies them at the next layout.</summary>
+        internal void MarkLayoutStyleDirty()
         {
-            return Vector2.zero;
-        }
+            if (NodeSlot <= 0) return;
 
-        /// <summary>
-        /// Main thread, before a layout that measures the content again: capture what <see cref="MeasureContent"/>
-        /// reads. The layout may run until rendering, while the main thread goes on.
-        /// </summary>
-        protected virtual void OnPrepareMeasure()
-        {
+            _styleDirty = true;
+            _panel.MarkLayoutDirty(this);
         }
 
         /// <summary>The size of the content changed: measures it again at the next layout.</summary>
-        protected void MarkMeasureDirty()
+        internal void MarkMeasureDirty()
         {
             if (NodeSlot <= 0) return;
 
             _contentMeasureDirty = true;
             _panel.MarkLayoutDirty(this);
-        }
-
-        private YogaSize InvokeMeasureContent(YogaNode node, float width, YogaMeasureMode widthMode, float height,
-            YogaMeasureMode heightMode)
-        {
-            try
-            {
-                var size = MeasureContent(width, (YauiMeasureMode)widthMode, height, (YauiMeasureMode)heightMode);
-                return new YogaSize(size.x, size.y);
-            }
-            catch (Exception e)
-            {
-                // It must not unwind through the layout job.
-                Debug.LogException(e);
-                return default;
-            }
         }
 
         #endregion
@@ -679,7 +634,7 @@ namespace Yaui
         }
 
         /// <summary>The content box (inside the border and the padding) from the last layout: xy: min, zw: size.</summary>
-        private protected float4 ContentRect()
+        internal float4 ContentRect()
         {
             var y = Yoga;
             var min = new float2(y.LayoutBorderLeft + y.LayoutPaddingLeft, y.LayoutBorderTop + y.LayoutPaddingTop);
@@ -691,16 +646,37 @@ namespace Yaui
         }
 
         /// <summary>
-        /// Main thread, once a frame right before rendering: the layout of this element changed
-        /// (<see cref="LayoutRect"/>, <see cref="ContentBox"/>). Content written here is drawn in this frame.
+        /// Main thread, right before rendering, after the content was told: the layout of this element changed
+        /// (<see cref="LayoutRect"/>, <see cref="ContentBox"/>). For components next to the element that place it
+        /// from its own size. A change of the layout style made here is laid out again before the same frame is
+        /// rendered (a limited number of times per frame), so the frame does not show the size of the previous one.
         /// </summary>
-        protected virtual void OnLayoutApplied()
-        {
-        }
+        public event Action LayoutApplied;
 
         internal void NotifyLayoutApplied()
         {
-            OnLayoutApplied();
+            if (_content != null)
+                try
+                {
+                    _content.NotifyLayoutApplied();
+                }
+                catch (Exception e)
+                {
+                    // The other elements of the panel still get their layout.
+                    Debug.LogException(e, _content);
+                }
+
+            if (LayoutApplied == null) return;
+
+            try
+            {
+                LayoutApplied();
+            }
+            catch (Exception e)
+            {
+                // The other elements of the panel still get their layout.
+                Debug.LogException(e, this);
+            }
         }
 
         /// <summary>Registers again to the panel above, for example after the panel was re-enabled.</summary>
@@ -718,7 +694,7 @@ namespace Yaui
 
             // The stores are gone after a shutdown (domain reload), and so are the slots.
             var live = NodeSlot > 0;
-            OnUnregistering();
+            _content?.NotifyUnregistering();
 
             if (live)
             {
@@ -809,7 +785,7 @@ namespace Yaui
             p.Ext = (uint)_extSlot;
             WriteBoxRect();
             SyncHittable();
-            OnBoxChanged();
+            _content?.NotifyBoxChanged();
             YauiSystem.RequestUpdate();
         }
 
@@ -866,7 +842,7 @@ namespace Yaui
         }
 
         /// <summary>Main thread, at submission: updates the Yoga node for the changes since the last submission.</summary>
-        internal virtual void PrepareLayout()
+        internal void PrepareLayout()
         {
             if (_styleDirty)
             {
@@ -874,21 +850,29 @@ namespace Yaui
                 ApplyLayoutStyle();
             }
 
-            if (!MeasuresContent) return;
-
             var y = Yoga;
-            if (!y.HasMeasureFunc)
+            var content = _content;
+            if (content == null || !content.MeasuresContentInternal)
             {
-                y.SetMeasureFunction(_contentMeasure ??= InvokeMeasureContent);
+                // The structure rebuild, which comes first, gave the node its children again.
+                if (y.HasMeasureFunc) y.SetMeasureFunction(null);
+
+                _measuredBy = null;
+                _contentMeasureDirty = false;
+                return;
+            }
+
+            if (_measuredBy != content || !y.HasMeasureFunc)
+            {
+                // The structure rebuild removed the children of the node.
+                y.SetMeasureFunction(content.MeasureFunction);
+                _measuredBy = content;
                 _contentMeasureDirty = true;
             }
 
-            if (_contentMeasureDirty)
-            {
-                _contentMeasureDirty = false;
-                OnPrepareMeasure();
-                y.MarkDirty();
-            }
+            var dirty = _contentMeasureDirty;
+            _contentMeasureDirty = false;
+            content.PrepareMeasure(y, dirty);
         }
 
         private void ApplyLayoutStyle()
@@ -913,6 +897,11 @@ namespace Yaui
             y.MinHeight = ToYoga(layout.minHeight, YogaValue.Undefined);
             y.MaxWidth = ToYoga(layout.maxWidth, YogaValue.Undefined);
             y.MaxHeight = ToYoga(layout.maxHeight, YogaValue.Undefined);
+            y.AspectRatio = AspectRatioOf(layout.aspectRatio) is var ratio and > 0f
+                ? ratio
+                : _content != null
+                    ? AspectRatioOf(_content.AspectRatioInternal)
+                    : 0f;
             SetEdges(y, layout.margin, EdgeKind.Margin);
             SetEdges(y, layout.padding, EdgeKind.Padding);
             y.SetBorder(YogaEdge.All, box.borderWidth);
@@ -956,6 +945,12 @@ namespace Yaui
                         break;
                 }
             }
+        }
+
+        /// <summary>A positive finite ratio, or 0 for auto.</summary>
+        private static float AspectRatioOf(float ratio)
+        {
+            return ratio > 0f && float.IsFinite(ratio) ? ratio : 0f;
         }
 
         private static YogaValue ToYoga(Length length, YogaValue auto)

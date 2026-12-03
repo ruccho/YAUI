@@ -69,15 +69,21 @@ namespace Yaui
     }
 
     /// <summary>
-    /// An element that draws a sprite over its content box (inside the padding and border), on top of its box.
-    /// The corner radii of the box also round a simple image.
+    /// Draws a sprite over the content box of the element (inside the padding and border), on top of its box.
+    /// The corner radii of the box also round a simple image. A mask on the element takes the alpha of the sprite.
     /// </summary>
     [AddComponentMenu("YAUI/Image")]
-    public class YauiImage : YauiElement
+    public class YauiImage : YauiContent
     {
         [SerializeField] private Sprite sprite;
-        [SerializeField] private Color color = Color.white;
+        [SerializeField, ColorUsage(true, true)] private Color color = Color.white;
         [SerializeField] private ImageType type = ImageType.Simple;
+
+        /// <summary>
+        /// The box of the element takes the aspect ratio of the sprite while the layout style of the element leaves
+        /// the aspect ratio auto.
+        /// </summary>
+        [SerializeField] private bool preserveAspect;
 
         /// <summary>Sliced: canvas units per pixel of the sprite borders.</summary>
         [SerializeField] private float borderScale = 1f;
@@ -95,6 +101,7 @@ namespace Yaui
         [NonSerialized] private Sprite _boundSprite;
         [NonSerialized] private Sprite _overrideSprite;
         [NonSerialized] private YauiSpriteTexture _spriteTexture;
+        [NonSerialized] private float _reportedAspectRatio;
 
         // The primitives of the image, up to the nine cells of a sliced sprite.
         private static readonly YauiPrimitive[] Buffer = new YauiPrimitive[9];
@@ -131,6 +138,16 @@ namespace Yaui
             set
             {
                 color = value;
+                SyncImage();
+            }
+        }
+
+        public bool PreserveAspect
+        {
+            get => preserveAspect;
+            set
+            {
+                preserveAspect = value;
                 SyncImage();
             }
         }
@@ -200,6 +217,18 @@ namespace Yaui
 
         protected override bool ContentIsMaskShape => true;
 
+        protected override float AspectRatio
+        {
+            get
+            {
+                var active = ActiveSprite;
+                if (!preserveAspect || active == null) return 0f;
+
+                var size = active.rect.size;
+                return size.x > 0f && size.y > 0f ? size.x / size.y : 0f;
+            }
+        }
+
         protected override void OnValidate()
         {
             base.OnValidate();
@@ -222,6 +251,7 @@ namespace Yaui
             _spriteTexture.Release();
             _boundSprite = null;
             _spriteTexture = default;
+            _reportedAspectRatio = 0f;
         }
 
         protected override void OnLayoutApplied()
@@ -240,6 +270,13 @@ namespace Yaui
             if (!IsRegistered) return;
 
             SyncHittable();
+            var aspectRatio = AspectRatio;
+            if (aspectRatio != _reportedAspectRatio)
+            {
+                _reportedAspectRatio = aspectRatio;
+                MarkAspectRatioDirty();
+            }
+
             var active = ActiveSprite;
             if (active != _boundSprite || (active != null && !_spriteTexture.IsValid))
             {
@@ -280,7 +317,7 @@ namespace Yaui
         /// </summary>
         private float4 ImageRect()
         {
-            var c = ContentRect();
+            var c = Element.ContentRect();
             var r = _spriteTexture.GetDrawingRect(new Rect(c.x, c.y, c.z, c.w));
             return new float4(r.x, r.y, r.width, r.height);
         }
@@ -291,7 +328,7 @@ namespace Yaui
 
             // The rect's min corner is the top-left: the top of the sprite (v1).
             Buffer[0] = Primitive(ImageRect(), new float4(uv.x, uv.w, uv.z, uv.y))
-                .WithCornerRadius(Box.cornerRadius);
+                .WithCornerRadius(Element.Box.cornerRadius);
             return 1;
         }
 
@@ -332,7 +369,7 @@ namespace Yaui
                 }
 
                 rect[axis + 2] = filled;
-                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Box.cornerRadius);
+                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Element.Box.cornerRadius);
             }
             else
             {
@@ -341,7 +378,7 @@ namespace Yaui
                     // A quarter or a half circle filled counter-clockwise starts from the other end of its range.
                     from += range;
 
-                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Box.cornerRadius)
+                Buffer[0] = Primitive(rect, uvRect).WithCornerRadius(Element.Box.cornerRadius)
                     .WithRadialFill(center, from, range * amount * (fillClockwise ? 1f : -1f));
             }
 
@@ -398,7 +435,7 @@ namespace Yaui
         private int WriteSliced()
         {
             // Trimmed margins keep their size, like the borders.
-            var content = ContentRect();
+            var content = Element.ContentRect();
             var drawn = _spriteTexture.GetDrawingRect(new Rect(content.x, content.y, content.z, content.w),
                 borderScale);
             var rect = new float4(drawn.x, drawn.y, drawn.width, drawn.height);

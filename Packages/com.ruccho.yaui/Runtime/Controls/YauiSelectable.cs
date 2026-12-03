@@ -501,7 +501,7 @@ namespace Yaui
                     FadeTint(target, ColorOf(state) * colors.colorMultiplier, instant ? 0f : colors.fadeDuration);
                     break;
                 case SelectableTransition.SpriteSwap:
-                    if (target is YauiImage image)
+                    if (target.Content is YauiImage image)
                         image.OverrideSprite = state switch
                         {
                             SelectionState.Highlighted => sprites.highlighted,
@@ -604,7 +604,7 @@ namespace Yaui
 
             if (transition == SelectableTransition.ColorTint)
                 target.Tint = Color.white;
-            else if (transition == SelectableTransition.SpriteSwap && target is YauiImage image)
+            else if (transition == SelectableTransition.SpriteSwap && target.Content is YauiImage image)
                 image.OverrideSprite = null;
         }
 

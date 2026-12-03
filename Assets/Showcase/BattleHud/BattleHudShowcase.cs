@@ -365,7 +365,7 @@ namespace Yaui.Showcase
                 {
                     n.Active = false;
                     // A collapsed quad costs no pixels.
-                    n.Text.Scale = Vector2.zero;
+                    n.Text.Element.Scale = Vector2.zero;
                     continue;
                 }
 
@@ -375,9 +375,9 @@ namespace Yaui.Showcase
 
                 // Transforms and opacity never run the layout.
                 var pop = 1f + 0.9f * Mathf.Exp(-n.Age * 16f);
-                n.Text.Translate = n.Position - NumberSize * 0.5f;
-                n.Text.Scale = new Vector2(pop, pop);
-                n.Text.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, t);
+                n.Text.Element.Translate = n.Position - NumberSize * 0.5f;
+                n.Text.Element.Scale = new Vector2(pop, pop);
+                n.Text.Element.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, t);
             }
         }
 

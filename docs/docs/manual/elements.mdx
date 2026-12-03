@@ -16,7 +16,18 @@ An **element** (`YauiElement`) is a box of the UI on a GameObject. Its children 
 | `YauiImage` | A sprite (simple, 9-sliced or filled) over its box. See [Images](./images.mdx). |
 | `YauiRawImage` | Any texture over its box. See [Images](./images.mdx). |
 
-`YauiText`, `YauiImage` and `YauiRawImage` derive from `YauiElement`, so they also have a layout, a box and a render transform. Use only one element component per GameObject.
+`YauiText`, `YauiImage` and `YauiRawImage` are **contents** (`YauiContent`): they draw on the `YauiElement` of their GameObject, like a uGUI `Graphic` draws on its `RectTransform`. Adding one also adds a `YauiElement`. The element keeps the layout, the box, the render transform and the other properties on this page, and the content draws on top of the box and under the children. A GameObject has at most one content.
+
+`Element` gives the element of a content, and `YauiElement.Content` the content of an element:
+
+```csharp
+image.Element.Layout = layout;
+text.Element.Opacity = 0.5f;
+
+var label = element.Content as YauiText;
+```
+
+A content can be added or removed at runtime: the element then lays out its children again. To write a content of your own, see [Custom Elements](./custom-elements.mdx).
 
 Other components work together with an element on the same GameObject: `YauiPanel`, `YauiMask`, `YauiRaycaster` and the [controls](./controls/index.mdx).
 
@@ -90,3 +101,23 @@ Transforms are 2D affine transforms. For 3D, use a [world space panel](./panels.
 | `RaycastTarget` | Whether the element receives pointer events. See [Input](./input.mdx). |
 | `Material` | A custom material for this element. See [Custom Shaders](./custom-shaders.mdx). |
 | `LayoutRect` | The box from the last layout, relative to the parent's box. See [Layout](./layout.mdx#reading-the-result). |
+
+## Migrating from 0.4
+
+In YAUI 0.4, `YauiText`, `YauiImage` and `YauiRawImage` derived from `YauiElement`, and each of them saved the layout, the box and the other element properties itself. They are now contents next to a `YauiElement`, and `YauiElement` is sealed.
+
+In scripts, set the element properties through the element: `image.Layout = layout` becomes `image.Element.Layout = layout`, and `text.Opacity = 0.5f` becomes `text.Element.Opacity = 0.5f`. Custom elements derive from `YauiContent` instead of `YauiElement`. See [Custom Elements](./custom-elements.mdx#elements-of-yaui-04).
+
+Prefabs and scenes are migrated by the menu **Tools > YAUI > Migrate 0.4 Elements...**. Back up the project first, and run it before saving any scene or prefab of 0.4 with the new version: Unity drops the references of fields of type `YauiElement` to images and texts when it loads them, and the migration reads them from the files.
+
+The migration opens and saves the prefabs, then the scenes, under Assets that use contents. A prefab is migrated before the prefabs and scenes that use it.
+
+For each content, the migration:
+
+- adds a `YauiElement` above the content on its GameObject, and copies to it the layout, box, render transform, opacity, clip, raycast target and material of the content,
+- points at the element the references that went to the content: fields of type `YauiElement`, and persistent calls of UnityEvents to members of `YauiElement`,
+- moves the overrides of this data in prefab instances to the element of the prefab.
+
+The migration does not change animation clips. Rebind by hand the clips that animated this data on an image or a text to `YauiElement`.
+
+Until a content is migrated, its Inspector shows a warning and the content draws nothing.

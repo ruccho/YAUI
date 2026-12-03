@@ -389,7 +389,7 @@ namespace Yaui.Showcase
             _toast.OutlineColor = Pal.Ink;
             _toast.OutlineWidth = 2f;
             _toast.Shadowed(4f);
-            _toast.Opacity = 0f;
+            _toast.Element.Opacity = 0f;
 
             _detailName = Ui.Text(top, "Name", "", 24f, Pal.Text).Shadowed(3f);
             var meta = Ui.El(top, "Meta", Lay.Row.Items(FlexAlign.Center).Gap(10f));

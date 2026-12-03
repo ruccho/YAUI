@@ -5,9 +5,17 @@ sidebar_position: 9.7
 
 # Custom Elements
 
-An element can draw content of its own on top of its box, in the same draw call as the other elements: derive from `YauiElement` and give it **primitives**. Each primitive is a quad drawn by the uber shader, like the glyphs of `YauiText` and the images of `YauiImage`, which are built the same way. An element can also size itself from its content, like a text. This is enough to write a text renderer, an icon font or a chart outside the package.
+An element can draw content of its own on top of its box, in the same draw call as the other elements: add a component derived from `YauiContent` and give it **primitives**. Each primitive is a quad drawn by the uber shader, like the glyphs of `YauiText` and the images of `YauiImage`, which are contents built the same way. A content can also size its element from what it draws, like a text. This is enough to write a text renderer, an icon font or a chart outside the package.
 
 Primitives use the shapes of the uber shader: rectangles with rounded corners and borders, images, and signed distance field glyphs. For other shaders, see [Custom Shaders](./custom-shaders.mdx), and for meshes, [Particles and Meshes](./particles-and-meshes.mdx).
+
+## Contents and elements
+
+`YauiElement` is sealed: a custom element is a `YauiElement` with a content of your own next to it, like a uGUI `Graphic` next to a `RectTransform`. `YauiContent` requires a `YauiElement`, so adding the content also adds the element. The element keeps the layout, the box, the render transform, the opacity and the clips; the content decides only what is drawn on top of the box. `Element` gives the element of a content, and `YauiElement.Content` the content of an element.
+
+A GameObject has at most one content. A content can be added or removed at runtime: the element then lays out its children again.
+
+A component that only arranges or moves its children and draws nothing does not need a content. Write a plain `MonoBehaviour` with `[RequireComponent(typeof(YauiElement))]`, and use the API of the element, such as the `LayoutApplied` event and `Translate`.
 
 ## Primitives
 
@@ -36,12 +44,23 @@ Write the content with `SetContent` in these methods, when what it depends on ch
 
 | Method | Called |
 |---|---|
-| `OnRegistered` | When the element joins a panel. Content written before is gone. |
+| `OnRegistered` | When the content starts being drawn: the element or the content is enabled in a panel, or the element moved to another panel. Content written before is gone. |
 | `OnLayoutApplied` | Once a frame right before rendering, when the layout of the element changed. Content written here is drawn in this frame. |
-| `OnBoxChanged` | When the box style changed, like its corner radii. |
-| `OnUnregistering` | When the element leaves the panel. Release the textures here. |
+| `OnBoxChanged` | When the box style of the element changed, like its corner radii (`Element.Box.cornerRadius`). |
+| `OnUnregistering` | When the content stops being drawn: the element leaves the panel, or the content is disabled. Release the textures here. |
 
-`SetContent` does nothing while `IsRegistered` is false. `SetContent(index, primitive)` replaces one primitive, and `ClearContent` removes them all. Override `HasVisibleContent` so that the element receives pointer events without a visible box, and call `SyncHittable` when it changes.
+The element calls these methods while both components are enabled, whichever of the two is enabled first. `SetContent` does nothing while `IsRegistered` is false. `SetContent(index, primitive)` replaces one primitive, `ContentCount` is the number of primitives, and `ClearContent` removes them all.
+
+`YauiContent` uses `OnEnable`, `OnDisable`, `OnValidate` and `OnDidApplyAnimationProperties`. They are protected virtual methods: override them and call the base method.
+
+These properties tell the element about the content:
+
+| Property | Meaning when true | Default |
+|---|---|---|
+| `HasVisibleContent` | The content draws something: the element receives pointer events without a visible box. Call `SyncHittable` when it changes. | `false` |
+| `AcceptsChildren` | The child elements are laid out and drawn. | `true` |
+| `ContentIsMaskShape` | A `YauiMask` on the element takes the shape of the content (the alpha of its images) instead of the box, while there is content. | `false` |
+| `MeasuresContent` | The size of the element comes from the content. See [Measuring the content](#measuring-the-content). | `false` |
 
 ## Textures
 
@@ -55,7 +74,7 @@ Every acquisition needs a `Release`. A draw call binds up to 8 textures; more sp
 
 ## Measuring the content
 
-An element whose size comes from its content overrides `MeasuresContent` to return true, and `MeasureContent` to return the size of the content within the constraints of the layout:
+A content that gives its element its size overrides `MeasuresContent` to return true, and `MeasureContent` to return the size of the content within the constraints of the layout:
 
 | Mode | Meaning |
 |---|---|
@@ -63,7 +82,7 @@ An element whose size comes from its content overrides `MeasuresContent` to retu
 | `Exactly` | The size is the value |
 | `AtMost` | The size is at most the value |
 
-`MeasureContent` runs during the layout, **on a worker thread**. It may be called several times with different constraints, and at the same time as other elements. Do not touch Unity objects, and read only state captured in `OnPrepareMeasure`, which is called on the main thread before a layout that measures the content again. Call `MarkMeasureDirty` when the size of the content may have changed. An element that measures its content has no children.
+`MeasureContent` runs during the layout, **on a worker thread**. It may be called several times with different constraints, and at the same time as other elements. Do not touch Unity objects, and read only state captured in `OnPrepareMeasure`, which is called on the main thread before a layout that measures the content again. Call `MarkMeasureDirty` when the size of the content may have changed. An element whose content measures it has no children.
 
 ## Example
 
@@ -74,7 +93,7 @@ using System;
 using UnityEngine;
 using Yaui;
 
-public class MonospaceLabel : YauiElement
+public class MonospaceLabel : YauiContent
 {
     const float Advance = 10f;
     const float LineHeight = 20f;
@@ -162,4 +181,8 @@ public class MonospaceLabel : YauiElement
 }
 ```
 
-The package's tests build this element in an assembly without access to the internals of YAUI (`Tests/External`).
+The package's tests build this content in an assembly without access to the internals of YAUI (`Tests/External`).
+
+## Elements of YAUI 0.4
+
+In YAUI 0.4, a custom element derived from `YauiElement` and overrode its protected virtual methods. Derive from `YauiContent` instead: the methods have the same names and meanings. Code that read or wrote the layout, the box or the other element properties on `this` goes through `Element` (for example `Element.Layout` and `Element.Box`). Change the base class first, then migrate the prefabs and scenes as described in [Migrating from 0.4](./elements.mdx#migrating-from-04): the migration also moves the element data of your own contents to their elements.

@@ -337,9 +337,9 @@ namespace Yaui.Tests
             // A single line as wide as its text, scrolled inside the field.
             var textLayout = LayoutStyle.Default;
             textLayout.alignSelf = FlexAlign.FlexStart;
-            text.Layout = textLayout;
+            text.Element.Layout = textLayout;
             text.FontSize = 32f;
-            text.Box = BoxStyle.Default;
+            text.Element.Box = BoxStyle.Default;
             field.TextComponent = text;
             field.SelectAllOnFocus = false;
             return field;
@@ -429,7 +429,7 @@ namespace Yaui.Tests
             var caret = field.CaretElement;
             Assert.IsNotNull(caret);
             var end = caret.RenderTransform.translate.x;
-            Assert.AreEqual(text.LayoutRect.width, end, 2f, "The caret is at the end of the text.");
+            Assert.AreEqual(text.Element.LayoutRect.width, end, 2f, "The caret is at the end of the text.");
             Assert.Greater(caret.RenderTransform.scale.y, 20f, "The caret is as tall as the line.");
 
             Key(field, "home");
@@ -446,9 +446,9 @@ namespace Yaui.Tests
             // A long text scrolls to keep the caret in the field.
             Type(field, " world, and a much longer text than the field");
             YauiPanel.ForceUpdate();
-            Assert.Less(text.Translate.x, 0f);
+            Assert.Less(text.Element.Translate.x, 0f);
             Assert.LessOrEqual(caret.RenderTransform.translate.x, 300f,
-                $"text {text.LayoutRect} translate {text.Translate} caret {field.CaretPosition}/{field.Text.Length} rendered {text.RenderedLength}");
+                $"text {text.Element.LayoutRect} translate {text.Element.Translate} caret {field.CaretPosition}/{field.Text.Length} rendered {text.RenderedLength}");
         }
 
         private YauiDropdown CreateDropdown(out YauiText caption)
@@ -460,7 +460,7 @@ namespace Yaui.Tests
             dropdownLayout.margin = new Edges(Length.Points(30f), Length.Points(0f), Length.Auto, Length.Auto);
             dropdown.Element.Layout = dropdownLayout;
             caption = Add<YauiText>(dropdown, 0f, 0f, "Caption");
-            caption.Layout = LayoutStyle.Default;
+            caption.Element.Layout = LayoutStyle.Default;
 
             var template = Add<YauiElement>(dropdown, 0f, 0f, "Template");
             var templateLayout = LayoutStyle.Default;
@@ -471,7 +471,7 @@ namespace Yaui.Tests
             itemLayout.width = Length.Auto;
             item.Element.Layout = itemLayout;
             var itemText = Add<YauiText>(item, 0f, 0f, "ItemText");
-            itemText.Layout = LayoutStyle.Default;
+            itemText.Element.Layout = LayoutStyle.Default;
             template.gameObject.SetActive(false);
 
             dropdown.Template = template;

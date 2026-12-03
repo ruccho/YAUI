@@ -88,5 +88,5 @@ The layout of the changes made in a frame runs after `LateUpdate`, and its resul
 ```csharp
 label.Text = "A longer text";
 YauiPanel.ForceUpdate();
-var size = label.LayoutRect.size; // The size with the new text
+var size = label.Element.LayoutRect.size; // The size with the new text
 ```

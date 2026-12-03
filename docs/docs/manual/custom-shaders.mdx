@@ -157,6 +157,19 @@ The target has to be readable: a camera panel drawn before the final blit, or a 
 
 Each backdrop costs a copy of the target, the blur, and a split of the draws. See [Performance](./performance.mdx#backdrop-blur).
 
+## Tiled images {#tiled-images}
+
+The `Yaui/Tiled Image` shader repeats the texture of a [`YauiRawImage`](./images.mdx#yauirawimage) over the content box instead of stretching it. Create a material with it and use it as the element's material.
+
+| Property | Description | Default |
+|---|---|---|
+| **Tile Scale** (`_YauiTileScale`) | Canvas units per texel: a tile is the size of the texture times this. | `1` |
+| **Tile Offset** (`_YauiTileOffset`) | Moves the tiles right and down, in canvas units. Change it over time to scroll the tiles. | `(0, 0)` |
+
+The tiles start at the top-left of the content box, and the top of the texture is at the top of each tile. The repetition is done by the texture's own sampler, so set the **Wrap Mode** of the texture to **Repeat**. Raw images are never packed into the [dynamic atlas](./images.mdx#textures-and-draw-calls), so the tiles sample the whole texture and filtering does not bleed across their seams. The `UvRect` of the raw image is ignored. The box of the element is drawn as by the uber shader, and a [`YauiMask`](./clipping-and-masks.mdx#yauimask) on the element takes the shape of the tiles in overlay and camera panels ([mask shapes](#mask-shapes)).
+
+The tile scale and offset belong to the material: elements with different values need different materials, and each material splits the draw calls.
+
 ## Shader modules {#shader-modules}
 
 A custom material splits the draw calls of a panel. A package that shades some primitives in its own way, such as glyphs with effects, can instead provide a **shader module**: a fragment function that the uber shader calls for the primitives that select it. These primitives are then drawn together with the boxes, images and texts around them.

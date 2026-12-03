@@ -20,7 +20,7 @@ sidebar_position: 2
 
 ## 2. 要素を追加する {#2-add-elements}
 
-パネルの下にある GameObject のうち、`YauiElement` (または `YauiText` などの派生コンポーネント) を持つものは、それぞれ UI 上のボックスになります。子は **Flexbox** によって親の内側にレイアウトされ、兄弟の順に親の上に描画されます。
+パネルの下にある GameObject のうち、`YauiElement` を持つものは、それぞれ UI 上のボックスになります。テキストや画像は要素と同じ GameObject に追加するコンポーネント (`YauiText`、`YauiImage`) で、追加すると要素も一緒に追加されます。子は **Flexbox** によって親の内側にレイアウトされ、兄弟の順に親の上に描画されます。
 
 :::note
 YAUI はパネルの下にある GameObject の Transform を無視します。意味を持つのは階層だけで、位置とサイズはレイアウトが決めます。要素を移動・回転・拡大縮小するには、[描画変換](../manual/elements.mdx#render-transform)を使ってください。
@@ -31,9 +31,9 @@ YAUI はパネルの下にある GameObject の Transform を無視します。�
 ```
 Panel            YauiPanel, YauiElement, YauiRaycaster
 └─ Card          YauiElement
-   ├─ Title      YauiText
+   ├─ Title      YauiElement, YauiText
    └─ Button     YauiElement, YauiButton
-      └─ Label   YauiText
+      └─ Label   YauiElement, YauiText
 ```
 
 次に、Inspector で以下のプロパティを設定します。

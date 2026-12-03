@@ -71,7 +71,7 @@ namespace Yaui.Showcase
         {
             var bar = Ui.El(_root, "Top", Lay.Row.H(92f).Fixed().Items(FlexAlign.Center).Gap(18f).Pad(28f, 0f));
             var back = Ui.El(bar, "Back", Lay.Col.Size(54f, 54f).Fixed().Center(), Pal.Card.Radius(27f)).Hit();
-            Ui.Image(back, "Icon", _icons[(int)Icon.Arrow], 24f, Pal.Ink).Rotation = -90f;
+            Ui.Image(back, "Icon", _icons[(int)Icon.Arrow], 24f, Pal.Ink).Element.Rotation = -90f;
             back.gameObject.AddComponent<YauiButton>().Colors = Ui.Tints();
             Loud(Ui.Text(bar, "Title", "<b>SHOP</b>", 40f, Color.white), Pal.Ink);
 
@@ -163,14 +163,14 @@ namespace Yaui.Showcase
             glow.Material = _glow;
             var image = Ui.Image(page, "Art", IconFactory.CreateLarge(art), artColor,
                 Lay.Col.Abs(Lay.Auto, 44f, 84f, Lay.Auto).Size(330f, 330f));
-            Float(image, 14f);
+            Float(image.Element, 14f);
             for (var i = 0; i < 9; i++)
             {
                 var size = Random.Range(18f, 54f);
                 var sparkle = Ui.Image(page, "Sparkle", _icons[(int)(i % 3 == 0 ? Icon.Diamond : Icon.Star)],
                     new Color(1f, 1f, 1f, Random.Range(0.5f, 0.95f)),
                     Lay.Col.Abs(Random.Range(60f, 700f), Random.Range(20f, 300f), Lay.Auto, Lay.Auto).Size(size, size));
-                Float(sparkle, Random.Range(6f, 18f), Random.Range(-40f, 40f));
+                Float(sparkle.Element, Random.Range(6f, 18f), Random.Range(-40f, 40f));
             }
 
             var text = Ui.El(page, "Text", Lay.Col.Abs(58f, Lay.Auto, Lay.Auto, 58f).Gap(8f).Items(FlexAlign.FlexStart));
@@ -268,7 +268,7 @@ namespace Yaui.Showcase
                 var gem = Ui.Image(art, "Gem", _icons[(int)(i % 2 == 0 ? Icon.Diamond : Icon.Star)],
                     Color.Lerp(color, i % 2 == 0 ? Color.white : Pal.Yellow, i * 0.12f),
                     Lay.Col.Size(size, size).Fixed().Margin(i == 0 ? 0f : -30f, 0f, 0f, i % 2 * 18f));
-                gem.Rotation = (i - pile * 0.5f) * 14f;
+                gem.Element.Rotation = (i - pile * 0.5f) * 14f;
             }
 
             if (tag != null)
@@ -451,7 +451,7 @@ namespace Yaui.Showcase
             _toast.Align = TextAlign.Center;
             _toast.VerticalAlign = VerticalAlign.Middle;
             Loud(_toast, Color.white);
-            _toast.Opacity = 0f;
+            _toast.Element.Opacity = 0f;
         }
 
         #endregion

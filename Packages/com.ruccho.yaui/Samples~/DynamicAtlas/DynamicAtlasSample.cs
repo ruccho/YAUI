@@ -132,8 +132,8 @@ namespace Yaui.Samples.DynamicAtlas
             layout.width = size.x;
             layout.height = size.y;
             layout.shrink = 0f;
-            image.Layout = layout;
-            image.RaycastTarget = false;
+            image.Element.Layout = layout;
+            image.Element.RaycastTarget = false;
             image.Sprite = sprite;
             _images.Add(image);
         }
@@ -174,11 +174,11 @@ namespace Yaui.Samples.DynamicAtlas
                 var layout = LayoutStyle.Default;
                 layout.width = pageViewSize;
                 layout.height = pageViewSize;
-                view.Layout = layout;
+                view.Element.Layout = layout;
                 var box = BoxStyle.Default;
                 box.backgroundColor = new Color(0.08f, 0.08f, 0.1f);
-                view.Box = box;
-                view.RaycastTarget = false;
+                view.Element.Box = box;
+                view.Element.RaycastTarget = false;
                 _pageViews.Add(view);
             }
 

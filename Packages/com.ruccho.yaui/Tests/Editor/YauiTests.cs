@@ -34,7 +34,7 @@ namespace Yaui.Tests
             return panel;
         }
 
-        private static T Create<T>(Component parent, string name = null) where T : YauiElement
+        private static T Create<T>(Component parent, string name = null) where T : Component
         {
             var go = new GameObject(name ?? typeof(T).Name);
             go.transform.SetParent(parent.transform, false);
@@ -109,17 +109,17 @@ namespace Yaui.Tests
             text.FontSize = 32f;
             text.Text = "Hello";
             YauiPanel.ForceUpdate();
-            var single = text.LayoutRect.size;
+            var single = text.Element.LayoutRect.size;
             Assert.Greater(single.x, 0f);
             Assert.Greater(single.y, 0f);
 
-            var textLayout = text.Layout;
+            var textLayout = text.Element.Layout;
             textLayout.width = 120f;
-            text.Layout = textLayout;
+            text.Element.Layout = textLayout;
             text.Text = "The quick brown fox jumps over the lazy dog";
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(120f, text.LayoutRect.width);
-            Assert.Greater(text.LayoutRect.height, single.y * 2f, "The text wraps into several lines.");
+            Assert.AreEqual(120f, text.Element.LayoutRect.width);
+            Assert.Greater(text.Element.LayoutRect.height, single.y * 2f, "The text wraps into several lines.");
         }
 
         [Test]
@@ -139,8 +139,8 @@ namespace Yaui.Tests
                 text.FontSize = 32f;
                 text.Text = "Hello";
                 YauiPanel.ForceUpdate();
-                Assert.Greater(text.LayoutRect.width, 0f);
-                Assert.Greater(text.LayoutRect.height, 0f);
+                Assert.Greater(text.Element.LayoutRect.width, 0f);
+                Assert.Greater(text.Element.LayoutRect.height, 0f);
             }
             finally
             {
@@ -163,14 +163,14 @@ namespace Yaui.Tests
             YauiPanel.ForceUpdate();
             var boxRect = box.LayoutRect;
             var afterRect = after.LayoutRect;
-            var textWidth = text.LayoutRect.width;
+            var textWidth = text.Element.LayoutRect.width;
 
             text.Text = "A much longer text";
             YauiPanel.ForceUpdate();
 
             Assert.AreEqual(boxRect, box.LayoutRect);
             Assert.AreEqual(afterRect, after.LayoutRect);
-            Assert.Greater(text.LayoutRect.width, textWidth, "The text inside the boundary is laid out again.");
+            Assert.Greater(text.Element.LayoutRect.width, textWidth, "The text inside the boundary is laid out again.");
         }
 
         [Test]
@@ -591,11 +591,11 @@ namespace Yaui.Tests
                 var label = Create<YauiText>(cell);
                 var labelLayout = LayoutStyle.Default;
                 labelLayout.grow = 1f;
-                label.Layout = labelLayout;
+                label.Element.Layout = labelLayout;
                 label.FontSize = 11.52f;
                 label.WordWrap = false;
                 label.Text = (i * 7).ToString();
-                label.Material = labels;
+                label.Element.Material = labels;
             }
 
             YauiPanel.ForceUpdate();
@@ -692,7 +692,7 @@ namespace Yaui.Tests
                 var layout = LayoutStyle.Default;
                 layout.width = 10f;
                 layout.height = 10f;
-                image.Layout = layout;
+                image.Element.Layout = layout;
                 image.Sprite = sprite;
             }
 
@@ -866,7 +866,7 @@ namespace Yaui.Tests
         private static List<PrimitiveData> DrawnGlyphs(YauiText text)
         {
             var result = new List<PrimitiveData>();
-            var (start, capacity) = text.ContentRange;
+            var (start, capacity) = text.Element.ContentRange;
             for (var i = 0; i < capacity; i++)
             {
                 var p = Core.YauiSystem.Primitives[start + i];
@@ -888,9 +888,9 @@ namespace Yaui.Tests
             text.WordWrap = false;
             text.FontSize = 32f;
             text.Text = "The quick brown fox jumps over the lazy dog";
-            var textLayout = text.Layout;
+            var textLayout = text.Element.Layout;
             textLayout.width = 200f;
-            text.Layout = textLayout;
+            text.Element.Layout = textLayout;
             YauiPanel.ForceUpdate();
             var overflowing = DrawnGlyphs(text);
             Assert.Greater(overflowing[^1].Rect.x, 200f, "Without an ellipsis the text overflows.");
@@ -903,10 +903,10 @@ namespace Yaui.Tests
                 Assert.LessOrEqual(glyph.Rect.x + glyph.Rect.z, 200f + Text.AtgText.VertexPadding + 0.5f);
 
             // The layout still sees the size of the whole text.
-            var height = text.LayoutRect.height;
+            var height = text.Element.LayoutRect.height;
             text.Text = "The quick brown fox jumps over the lazy cat";
             YauiPanel.ForceUpdate();
-            Assert.AreEqual(height, text.LayoutRect.height);
+            Assert.AreEqual(height, text.Element.LayoutRect.height);
             Assert.AreEqual(elided.Count, DrawnGlyphs(text).Count);
         }
 
@@ -955,10 +955,10 @@ namespace Yaui.Tests
             try
             {
                 var image = Create<YauiImage>(panel.GetComponent<YauiElement>());
-                var layout = image.Layout;
+                var layout = image.Element.Layout;
                 layout.width = 100f;
                 layout.height = 50f;
-                image.Layout = layout;
+                image.Element.Layout = layout;
                 image.Sprite = Sprite.Create(texture, new Rect(0f, 0f, 8f, 8f), Vector2.zero);
                 image.Type = ImageType.Filled;
                 image.FillMethod = FillMethod.Horizontal;
@@ -966,16 +966,54 @@ namespace Yaui.Tests
                 image.FillAmount = 0.25f;
                 YauiPanel.ForceUpdate();
 
-                var p = Core.YauiSystem.Primitives[image.ContentRange.Start];
+                var p = Core.YauiSystem.Primitives[image.Element.ContentRange.Start];
                 Assert.AreEqual(75f, p.Rect.x, 1e-3f);
                 Assert.AreEqual(25f, p.Rect.z, 1e-3f);
                 Assert.AreEqual(50f, p.Rect.w, 1e-3f);
 
                 image.FillMethod = FillMethod.Radial360;
                 YauiPanel.ForceUpdate();
-                p = Core.YauiSystem.Primitives[image.ContentRange.Start];
+                p = Core.YauiSystem.Primitives[image.Element.ContentRange.Start];
                 Assert.IsTrue((p.Flags & PrimitiveFlags.RadialFill) != 0);
                 Assert.AreEqual(100f, p.Rect.z, 1e-3f, "A radial fill covers the whole rect.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(texture);
+            }
+        }
+
+        [Test]
+        public void AspectRatioSizesTheBoxFromItsWidth()
+        {
+            var panel = CreatePanel();
+            var root = panel.GetComponent<YauiElement>();
+            var rootLayout = root.Layout;
+            rootLayout.alignItems = FlexAlign.FlexStart;
+            root.Layout = rootLayout;
+            var texture = TestTexture();
+            try
+            {
+                var image = Create<YauiImage>(root);
+                var layout = image.Element.Layout;
+                layout.width = 100f;
+                image.Element.Layout = layout;
+                image.Sprite = Sprite.Create(texture, new Rect(0f, 0f, 8f, 4f), Vector2.zero);
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(0f, image.Element.LayoutRect.height, 1e-3f, "Images have no aspect ratio by default.");
+
+                image.PreserveAspect = true;
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(50f, image.Element.LayoutRect.height, 1e-3f, "The box takes the ratio of the sprite.");
+
+                image.Sprite = Sprite.Create(texture, new Rect(0f, 0f, 4f, 8f), Vector2.zero);
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(200f, image.Element.LayoutRect.height, 1e-3f, "A new sprite changes the ratio.");
+
+                layout.aspectRatio = 1f;
+                image.Element.Layout = layout;
+                YauiPanel.ForceUpdate();
+                Assert.AreEqual(100f, image.Element.LayoutRect.height, 1e-3f, "The layout style overrides the sprite.");
             }
             finally
             {
@@ -1004,10 +1042,10 @@ namespace Yaui.Tests
             try
             {
                 var image = Create<YauiImage>(panel.GetComponent<YauiElement>());
-                var layout = image.Layout;
+                var layout = image.Element.Layout;
                 layout.width = 64f;
                 layout.height = 96f;
-                image.Layout = layout;
+                image.Element.Layout = layout;
                 image.Sprite = trimmed;
                 YauiPanel.ForceUpdate();
 
@@ -1016,7 +1054,7 @@ namespace Yaui.Tests
                 Assert.Greater(padding.x, 1f, "The sprite of the test has no trimmed margins.");
                 Assert.Greater(padding.w, 1f, "The sprite of the test has no trimmed margins.");
 
-                var p = Core.YauiSystem.Primitives[image.ContentRange.Start];
+                var p = Core.YauiSystem.Primitives[image.Element.ContentRange.Start];
                 Assert.AreEqual(padding.x * 2f, p.Rect.x, 1e-2f);
                 Assert.AreEqual(padding.w * 3f, p.Rect.y, 1e-2f);
                 Assert.AreEqual(64f - (padding.x + padding.z) * 2f, p.Rect.z, 1e-2f);
@@ -1024,7 +1062,7 @@ namespace Yaui.Tests
 
                 image.Sprite = full;
                 YauiPanel.ForceUpdate();
-                p = Core.YauiSystem.Primitives[image.ContentRange.Start];
+                p = Core.YauiSystem.Primitives[image.Element.ContentRange.Start];
                 Assert.AreEqual(0f, p.Rect.x, 1e-3f);
                 Assert.AreEqual(0f, p.Rect.y, 1e-3f);
                 Assert.AreEqual(64f, p.Rect.z, 1e-3f);
@@ -1046,21 +1084,21 @@ namespace Yaui.Tests
             try
             {
                 var image = Create<YauiRawImage>(panel.GetComponent<YauiElement>());
-                var layout = image.Layout;
+                var layout = image.Element.Layout;
                 layout.width = 40f;
                 layout.height = 30f;
-                image.Layout = layout;
+                image.Element.Layout = layout;
                 image.Texture = texture;
                 YauiPanel.ForceUpdate();
 
-                var p = Core.YauiSystem.Primitives[image.ContentRange.Start];
+                var p = Core.YauiSystem.Primitives[image.Element.ContentRange.Start];
                 Assert.AreEqual(new float4(0f, 0f, 40f, 30f), p.Rect);
                 Assert.AreSame(texture, Core.YauiSystem.Textures.Get(PrimitiveTexture.IdOf(p.Flags)));
-                Assert.AreSame(image, HitTest(panel, 20f, 15f), "Hit without a visible box.");
+                Assert.AreSame(image.Element, HitTest(panel, 20f, 15f), "Hit without a visible box.");
 
                 image.Texture = null;
                 YauiPanel.ForceUpdate();
-                Assert.AreEqual(0, image.ContentRange.Capacity);
+                Assert.AreEqual(0, image.Element.ContentRange.Capacity);
             }
             finally
             {

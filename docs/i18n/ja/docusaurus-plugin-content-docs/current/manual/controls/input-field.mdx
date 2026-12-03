@@ -18,8 +18,8 @@ sidebar_position: 4
 ```
 InputField        YauiElement (the frame), YauiInputField
 └─ TextArea       YauiElement (ClipChildren)
-   ├─ Placeholder YauiText
-   └─ Text        YauiText (the TextComponent)
+   ├─ Placeholder YauiElement, YauiText
+   └─ Text        YauiElement, YauiText (the TextComponent)
 ```
 
 入力欄は、キャレットと選択範囲をテキストの隣 (その親の中) に要素として作成します (保存はされません)。長いテキストがその中でスクロールするように、その親で子をクリップしてください (`ClipChildren`)。

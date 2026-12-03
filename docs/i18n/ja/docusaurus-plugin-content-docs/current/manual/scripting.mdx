@@ -59,4 +59,6 @@ var item = go.GetComponent<YauiElement>();
 item.BackgroundColor = Color.white;
 ```
 
+コンテンツを追加すると、その要素も追加されます。`new GameObject("Label", typeof(YauiText))` はテキストの要素を作り、`GetComponent<YauiText>().Element` がその要素です。
+
 要素は有効になったときにパネルに登録され、無効になるか破棄されたときにデータを解放します。要素は Edit モードでも動作します (`ExecuteAlways`)。

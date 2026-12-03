@@ -193,7 +193,7 @@ namespace Yaui
             if (captionImage != null)
             {
                 captionImage.Sprite = option?.image;
-                captionImage.Opacity = option?.image != null ? 1f : 0f;
+                captionImage.Element.Opacity = option?.image != null ? 1f : 0f;
             }
         }
 
@@ -233,8 +233,9 @@ namespace Yaui
             // Behind the list, a blocker takes the presses outside it.
             _blocker = new GameObject("Dropdown Blocker") { hideFlags = HideFlags.HideAndDontSave };
             _blocker.transform.SetParent(root.transform, false);
-            var blockerElement = _blocker.AddComponent<DropdownBlocker>();
-            blockerElement.Dropdown = this;
+            var blocker = _blocker.AddComponent<DropdownBlocker>();
+            blocker.Dropdown = this;
+            var blockerElement = blocker.Element;
             var blockerLayout = blockerElement.Layout;
             blockerLayout.position = PositionType.Absolute;
             blockerLayout.inset = new Edges(Length.Points(0f));
@@ -288,7 +289,7 @@ namespace Yaui
                     if (image != null)
                     {
                         image.Sprite = options[i].image;
-                        image.Opacity = options[i].image != null ? 1f : 0f;
+                        image.Element.Opacity = options[i].image != null ? 1f : 0f;
                     }
                 }
 

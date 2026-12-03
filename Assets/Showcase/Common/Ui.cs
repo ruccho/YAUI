@@ -170,15 +170,23 @@ namespace Yaui.Showcase
             return "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">";
         }
 
-        public static T Add<T>(Component parent, string name, LayoutStyle layout, BoxStyle box) where T : YauiElement
+        /// <summary>Adds an element, or a component next to an element (a content adds its element).</summary>
+        public static T Add<T>(Component parent, string name, LayoutStyle layout, BoxStyle box) where T : Component
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent.transform, false);
-            var element = go.AddComponent<T>();
+            var component = go.AddComponent<T>();
+            var element = ElementOf(component);
             element.Layout = layout;
             element.Box = box;
             element.RaycastTarget = false;
-            return element;
+            return component;
+        }
+
+        /// <summary>The element of a component created by <see cref="Add{T}"/>.</summary>
+        public static YauiElement ElementOf(Component component)
+        {
+            return component as YauiElement ?? component.GetComponent<YauiElement>();
         }
 
         public static YauiElement El(Component parent, string name, LayoutStyle layout)
@@ -230,10 +238,10 @@ namespace Yaui.Showcase
         }
 
         /// <summary>Makes the element receive pointer events (the showcases' elements do not by default).</summary>
-        public static T Hit<T>(this T element) where T : YauiElement
+        public static T Hit<T>(this T component) where T : Component
         {
-            element.RaycastTarget = true;
-            return element;
+            ElementOf(component).RaycastTarget = true;
+            return component;
         }
 
         /// <summary>Tints for a control on a light or colored surface: darker when hovered and pressed.</summary>

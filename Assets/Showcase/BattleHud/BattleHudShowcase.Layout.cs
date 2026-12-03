@@ -149,7 +149,7 @@ namespace Yaui.Showcase
                 text.VerticalAlign = VerticalAlign.Middle;
                 text.OutlineColor = Ui.Hex(0x3A1500);
                 text.Shadowed(2f);
-                text.Scale = Vector2.zero;
+                text.Element.Scale = Vector2.zero;
                 _numbers.Add(new DamageNumber { Text = text });
             }
         }

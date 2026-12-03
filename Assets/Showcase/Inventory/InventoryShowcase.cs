@@ -670,19 +670,19 @@ namespace Yaui.Showcase
             _tilePop = Mathf.Max(_tilePop - dt * 3f, 0f);
             var tile = 1f + 0.14f * _tilePop * _tilePop + 0.012f * Mathf.Sin(_time * 2.2f);
             _detailTile.Scale = new Vector2(tile, tile);
-            _detailIcon.Rotation = Mathf.Sin(_time * 1.3f) * 4f;
+            _detailIcon.Element.Rotation = Mathf.Sin(_time * 1.3f) * 4f;
 
             if (_toastTime < 1f)
             {
                 _toastTime = Mathf.Min(_toastTime + dt * 0.9f, 1f);
-                _toast.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, _toastTime);
-                _toast.Translate = new Vector2(0f, -70f * (1f - Mathf.Exp(-_toastTime * 6f)));
+                _toast.Element.Opacity = 1f - Mathf.InverseLerp(0.6f, 1f, _toastTime);
+                _toast.Element.Translate = new Vector2(0f, -70f * (1f - Mathf.Exp(-_toastTime * 6f)));
                 var pop = 1f + 0.5f * Mathf.Exp(-_toastTime * 18f);
-                _toast.Scale = new Vector2(pop, pop);
+                _toast.Element.Scale = new Vector2(pop, pop);
             }
 
             // The rune rings turn at their own speeds.
-            for (var i = 0; i < _rings.Count; i++) _rings[i].Rotation = _time * (i % 2 == 0 ? 18f : -27f) * (1f + i * 0.3f);
+            for (var i = 0; i < _rings.Count; i++) _rings[i].Element.Rotation = _time * (i % 2 == 0 ? 18f : -27f) * (1f + i * 0.3f);
 
             if (Mathf.Abs(_goldShown - _goldTarget) > 0.5f)
             {

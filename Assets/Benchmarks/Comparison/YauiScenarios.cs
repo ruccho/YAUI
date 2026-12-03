@@ -97,12 +97,12 @@ namespace Yaui.Benchmarks.Comparison
                 var label = YauiBuild.Create<YauiText>("Label", cell.transform);
                 var labelLayout = LayoutStyle.Default;
                 labelLayout.grow = 1f;
-                label.Layout = labelLayout;
+                label.Element.Layout = labelLayout;
                 label.FontSize = spec.FontSize;
                 label.Color = Color.black;
                 label.WordWrap = false;
                 label.Text = ComparisonSpec.Number(i);
-                label.RaycastTarget = false;
+                label.Element.RaycastTarget = false;
                 _labels[i] = label;
             }
 
@@ -229,11 +229,11 @@ namespace Yaui.Benchmarks.Comparison
                 var titleLayout = LayoutStyle.Default;
                 titleLayout.grow = 1f;
                 titleLayout.margin = new Edges(0f, 0f, ComparisonSpec.RowItemSpacing, 0f);
-                title.Layout = titleLayout;
+                title.Element.Layout = titleLayout;
                 title.FontSize = ComparisonSpec.RowFontSize;
                 title.Color = Color.black;
                 title.Text = $"Item {i}";
-                title.RaycastTarget = false;
+                title.Element.RaycastTarget = false;
                 _titles[i] = title;
 
                 var value = YauiBuild.Create<YauiText>("Value", row.transform);
@@ -242,7 +242,7 @@ namespace Yaui.Benchmarks.Comparison
                 value.WordWrap = false;
                 value.Align = TextAlign.Right;
                 value.Text = ComparisonSpec.Number(i * 37 % 1000);
-                value.RaycastTarget = false;
+                value.Element.RaycastTarget = false;
             }
         }
 

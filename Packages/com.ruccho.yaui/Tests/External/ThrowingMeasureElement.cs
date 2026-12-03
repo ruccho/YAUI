@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace Yaui.Tests.External
 {
-    /// <summary>An element whose measurement throws, on the layout thread.</summary>
+    /// <summary>A content whose measurement throws, on the layout thread.</summary>
     [AddComponentMenu("")]
-    public class ThrowingMeasureElement : YauiElement
+    public class ThrowingMeasureElement : YauiContent
     {
         protected override bool MeasuresContent => true;
 
